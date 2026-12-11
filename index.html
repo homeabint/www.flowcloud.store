@@ -302,7 +302,7 @@
         }
 
         .ai-chat-toggle-btn * {
-            pointer-events: none; /* 防止内部元素拦截点击 */
+            pointer-events: none;
         }
 
         .ai-chat-toggle-btn .pulse-dot {
@@ -506,19 +506,25 @@
             <ul class="nav-list">
                 <li>
                     <button class="nav-item active" onclick="switchTab(0)">
-                        <span>🔥 爆款特惠套餐</span>
-                        <span class="badge">推荐</span>
+                        <span>💎 优选号卡商城</span>
+                        <span class="badge">主推</span>
                     </button>
                 </li>
                 <li>
                     <button class="nav-item" onclick="switchTab(1)">
+                        <span>🔥 爆款特惠套餐 ↗</span>
+                        <span class="badge">推荐</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="nav-item" onclick="switchTab(2)">
                         <span>⚡ 快速办理通道 ↗</span>
                         <span class="badge">直连</span>
                     </button>
                 </li>
                 <li>
-                    <button class="nav-item" onclick="switchTab(2)">
-                        <span>👑  休闲优惠专区 ↗</span>
+                    <button class="nav-item" onclick="switchTab(3)">
+                        <span>👑 休闲优惠专区 ↗</span>
                         <span class="badge">精品</span>
                     </button>
                 </li>
@@ -548,7 +554,7 @@
             </div>
 
             <div class="content-area">
-                <iframe id="iframe1" class="active" src="https://mlhaok.xruiz172.cn/home/c902fa27e49ded12"></iframe>
+                <iframe id="iframe1" class="active" src="https://www.haokaxinyao.com/#/pages/sales_index/my_store?mall_id=VO61XQyp%2FUao%2FQPEWWaQ3A%3D%3D"></iframe>
             </div>
 
             <footer class="global-footer">
@@ -617,6 +623,7 @@
 
     <script>
         const externalUrls = [
+            "https://www.haokaxinyao.com/#/pages/sales_index/my_store?mall_id=VO61XQyp%2FUao%2FQPEWWaQ3A%3D%3D",
             "https://mlhaok.xruiz172.cn/home/c902fa27e49ded12",
             "https://ym3.ksjhaoka.com/?s=fphsL5K6411798",
             "https://vip.ksjhaoka.com/?s=fphsL5K6411798"
@@ -625,7 +632,9 @@
         function switchTab(index) {
             if (index === 0) {
                 document.querySelectorAll('.nav-item').forEach((btn, i) => btn.classList.toggle('active', i === 0));
-                document.getElementById('iframe1').classList.add('active');
+                const iframe = document.getElementById('iframe1');
+                iframe.src = externalUrls[0];
+                iframe.classList.add('active');
             } else {
                 window.open(externalUrls[index], '_blank');
             }
