@@ -163,17 +163,17 @@
             color: #2563eb;
         }
 
-        /* 幻灯片式自动切换文章目录区域（上下高度与间距提升约 2 倍） */
+        /* 幻灯片式自动切换文章目录区域 */
         .sidebar-slider-section {
             flex: 1;
             min-height: 0;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 12px;
-            margin: 20px 12px;
-            padding-top: 16px;
-            padding-bottom: 12px;
+            gap: 10px;
+            margin: 14px 12px;
+            padding-top: 12px;
+            padding-bottom: 8px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
@@ -187,12 +187,12 @@
             background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
             border: 1px solid rgba(56, 189, 248, 0.25);
             border-radius: 10px;
-            min-height: 220px;
-            padding: 24px 16px;
+            min-height: 165px;
+            padding: 16px 14px;
             display: none;
             flex-direction: column;
             justify-content: space-between;
-            gap: 12px;
+            gap: 8px;
             cursor: pointer;
             transition: border-color 0.25s ease, transform 0.25s ease;
             animation: slideFadeIn 0.45s ease;
@@ -221,7 +221,7 @@
         .slide-tag {
             align-self: flex-start;
             font-size: 10.5px;
-            padding: 3px 9px;
+            padding: 2px 8px;
             border-radius: 999px;
             background: rgba(37, 99, 235, 0.25);
             color: #7dd3fc;
@@ -229,18 +229,18 @@
         }
 
         .slide-title {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             color: #f8fafc;
-            line-height: 1.45;
+            line-height: 1.4;
         }
 
         .slide-desc {
             font-size: 12px;
             color: #94a3b8;
-            line-height: 1.55;
+            line-height: 1.5;
             display: -webkit-box;
-            -webkit-line-clamp: 4;
+            -webkit-line-clamp: 3;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
@@ -249,14 +249,14 @@
             font-size: 12px;
             color: #38bdf8;
             font-weight: 500;
-            margin-top: 4px;
+            margin-top: 2px;
         }
 
         .slider-controls {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-top: 8px;
+            margin-top: 6px;
             padding: 0 2px;
         }
 
@@ -265,7 +265,7 @@
             color: #cbd5e1;
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 6px;
-            padding: 5px 10px;
+            padding: 4px 10px;
             font-size: 11px;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -354,23 +354,21 @@
             display: block;
         }
 
-        /* 右侧主要区域：减少留白，最大化商品/内容展示区 */
+        /* 右侧主要区域 */
         .main-wrapper {
             flex: 1;
             display: flex;
             flex-direction: column;
-            height: 100vh;
             min-height: 100vh;
-            background-color: #ffffff;
-            overflow: hidden;
+            background-color: #f8fafc;
         }
 
         .top-banner {
             background-color: #ffffff;
             border-bottom: 1px solid #e2e8f0;
-            padding: 8px 16px;
+            padding: 8px 18px;
             font-size: 12.5px;
-            line-height: 1.45;
+            line-height: 1.4;
             color: #475569;
             flex-shrink: 0;
             display: flex;
@@ -388,9 +386,9 @@
         }
 
         .content-area {
-            flex: 1;
             width: 100%;
-            min-height: 0;
+            height: calc(100vh - 42px - 36px);
+            min-height: 520px;
             position: relative;
             background-color: #ffffff;
         }
@@ -427,7 +425,7 @@
             text-decoration: underline;
         }
 
-        /* AI 客服组件（确保最高层级与点击响应） */
+        /* AI 客服组件 */
         .ai-chat-widget {
             position: fixed;
             bottom: 20px;
@@ -634,7 +632,7 @@
             flex-shrink: 0;
         }
 
-        /* 移动端：顶部品牌+导航，下方号卡商城，隐藏文章轮播与客服 */
+        /* 移动端：顶部品牌+横向导航，下方号卡商城，隐藏文章轮播、二维码与AI客服 */
         @media (max-width: 768px) {
             .app-container {
                 flex-direction: column;
@@ -643,19 +641,11 @@
             }
 
             .sidebar {
-                order: 1;
                 width: 100%;
                 height: auto;
                 position: static;
                 overflow: visible;
                 box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
-            }
-
-            .main-wrapper {
-                order: 2;
-                height: auto;
-                min-height: auto;
-                overflow: visible;
             }
 
             .brand-logo-card {
@@ -706,6 +696,11 @@
                 padding: 1px 5px;
             }
 
+            .main-wrapper {
+                height: auto;
+                min-height: auto;
+            }
+
             .top-banner {
                 padding: 6px 12px;
                 gap: 2px;
@@ -723,16 +718,16 @@
             }
 
             .content-area {
-                height: calc(100dvh - 510px);
-                min-height: 520px;
+                height: calc(100dvh - 108px);
+                min-height: 540px;
             }
 
             .global-footer {
                 height: auto;
-                min-height: 38px;
-                padding: 8px 12px 12px 12px;
+                min-height: 36px;
+                padding: 6px 12px 10px 12px;
                 flex-wrap: wrap;
-                gap: 6px 10px;
+                gap: 4px 10px;
                 font-size: 11px;
                 text-align: center;
             }
@@ -784,7 +779,7 @@
                 </li>
             </ul>
 
-            <!-- 左侧空白区域：读取 Articles/ 文章标题并自动幻灯片轮播 -->
+            <!-- 读取 Articles/ 文章标题并自动幻灯片轮播 -->
             <div class="sidebar-slider-section" id="articleSliderSection">
                 <div class="nav-group-title" style="padding: 0 0 6px 0;">
                     <span>📑 问题帮助中心</span>
@@ -900,7 +895,6 @@
             "https://vip.ksjhaoka.com/?s=fphsL5K6411798"
         ];
 
-        // 统一使用 .html 后缀指向 Articles/ 目录下的文章文件
         const articleFiles = [
             { path: "Articles/guide.html", tag: "新手必读" },
             { path: "Articles/activate.html", tag: "激活说明" },
@@ -920,7 +914,6 @@
             }
         }
 
-        // 自动读取每篇文章里的 <h1> / <title> 和首段摘要
         async function fetchArticleMeta(item) {
             const fallbackName = item.path.split("/").pop().replace(/\.html$/i, "");
             try {
@@ -1064,7 +1057,6 @@
 
         document.addEventListener("DOMContentLoaded", initArticleSlider);
 
-        // 原生开关逻辑
         function toggleChatWindow(e) {
             if (e) {
                 e.preventDefault();
