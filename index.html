@@ -425,7 +425,7 @@
             text-decoration: underline;
         }
 
-        /* AI 客服组件 */
+        /* AI 客服组件（左下角） */
         .ai-chat-widget {
             position: fixed;
             bottom: 20px;
@@ -632,7 +632,7 @@
             flex-shrink: 0;
         }
 
-        /* 移动端：顶部品牌+横向导航，下方号卡商城，隐藏文章轮播、二维码与AI客服 */
+        /* 移动端：顶部品牌+横向导航，下方号卡商城，隐藏文章轮播与二维码，保留左下角AI客服 */
         @media (max-width: 768px) {
             .app-container {
                 flex-direction: column;
@@ -665,8 +665,7 @@
 
             .nav-group-title,
             .sidebar-slider-section,
-            .sidebar-footer,
-            .ai-chat-widget {
+            .sidebar-footer {
                 display: none !important;
             }
 
@@ -725,11 +724,33 @@
             .global-footer {
                 height: auto;
                 min-height: 36px;
-                padding: 6px 12px 10px 12px;
+                padding: 6px 12px 62px 12px;
                 flex-wrap: wrap;
                 gap: 4px 10px;
                 font-size: 11px;
                 text-align: center;
+            }
+
+            .ai-chat-widget {
+                display: block !important;
+                bottom: calc(14px + env(safe-area-inset-bottom));
+                left: 12px;
+                right: auto;
+            }
+
+            .ai-chat-toggle-btn {
+                padding: 8px 13px;
+                font-size: 12px;
+                gap: 7px;
+            }
+
+            .ai-chat-window {
+                left: 0;
+                right: auto;
+                bottom: 44px;
+                width: calc(100vw - 24px);
+                height: 430px;
+                max-height: calc(100dvh - 120px);
             }
         }
     </style>
