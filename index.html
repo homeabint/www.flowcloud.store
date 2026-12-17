@@ -45,8 +45,8 @@
         }
 
         .brand-logo-card {
-            margin: 16px;
-            padding: 12px 14px;
+            margin: 14px 16px;
+            padding: 10px 14px;
             background: rgba(30, 41, 59, 0.7);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
@@ -59,8 +59,8 @@
         }
 
         .logo-box {
-            width: 46px;
-            height: 46px;
+            width: 44px;
+            height: 44px;
             border-radius: 10px;
             background: #ffffff;
             display: flex;
@@ -101,7 +101,7 @@
         }
 
         .nav-group-title {
-            padding: 10px 20px 6px 20px;
+            padding: 8px 20px 6px 20px;
             font-size: 12px;
             color: #64748b;
             text-transform: uppercase;
@@ -117,13 +117,13 @@
             padding: 0 12px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
             flex-shrink: 0;
         }
 
         .nav-item {
             width: 100%;
-            padding: 10px 14px;
+            padding: 9px 14px;
             border: none;
             background: transparent;
             color: #cbd5e1;
@@ -163,16 +163,18 @@
             color: #2563eb;
         }
 
-        /* 幻灯片式自动切换文章目录区域 */
+        /* 幻灯片式自动切换文章目录区域（上下高度与间距提升约 2 倍） */
         .sidebar-slider-section {
             flex: 1;
             min-height: 0;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            margin: 10px 12px;
-            padding-top: 8px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            gap: 12px;
+            margin: 20px 12px;
+            padding-top: 16px;
+            padding-bottom: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .slider-counter {
@@ -182,13 +184,15 @@
         }
 
         .article-slide-card {
-            background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
-            border: 1px solid rgba(56, 189, 248, 0.22);
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
+            border: 1px solid rgba(56, 189, 248, 0.25);
             border-radius: 10px;
-            padding: 14px;
+            min-height: 220px;
+            padding: 24px 16px;
             display: none;
             flex-direction: column;
-            gap: 8px;
+            justify-content: space-between;
+            gap: 12px;
             cursor: pointer;
             transition: border-color 0.25s ease, transform 0.25s ease;
             animation: slideFadeIn 0.45s ease;
@@ -216,8 +220,8 @@
 
         .slide-tag {
             align-self: flex-start;
-            font-size: 10px;
-            padding: 2px 8px;
+            font-size: 10.5px;
+            padding: 3px 9px;
             border-radius: 999px;
             background: rgba(37, 99, 235, 0.25);
             color: #7dd3fc;
@@ -225,34 +229,34 @@
         }
 
         .slide-title {
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 600;
             color: #f8fafc;
-            line-height: 1.4;
+            line-height: 1.45;
         }
 
         .slide-desc {
-            font-size: 11.5px;
+            font-size: 12px;
             color: #94a3b8;
-            line-height: 1.45;
+            line-height: 1.55;
             display: -webkit-box;
-            -webkit-line-clamp: 2;
+            -webkit-line-clamp: 4;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
 
         .slide-action {
-            font-size: 11.5px;
+            font-size: 12px;
             color: #38bdf8;
             font-weight: 500;
-            margin-top: 2px;
+            margin-top: 4px;
         }
 
         .slider-controls {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-top: 10px;
+            margin-top: 8px;
             padding: 0 2px;
         }
 
@@ -261,7 +265,7 @@
             color: #cbd5e1;
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 6px;
-            padding: 4px 10px;
+            padding: 5px 10px;
             font-size: 11px;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -274,7 +278,7 @@
 
         .slide-dots {
             display: flex;
-            gap: 5px;
+            gap: 6px;
             align-items: center;
         }
 
@@ -298,7 +302,7 @@
         /* 侧边栏底部：预留 85px 避让距离 */
         .sidebar-footer {
             margin-top: auto;
-            padding: 14px 16px 85px 16px;
+            padding: 12px 16px 85px 16px;
             border-top: 1px solid #1e293b;
             font-size: 11px;
             color: #94a3b8;
@@ -309,7 +313,7 @@
 
         .sidebar-time-tips {
             margin-bottom: 8px;
-            padding: 6px 8px;
+            padding: 5px 8px;
             background: rgba(30, 41, 59, 0.6);
             border-radius: 6px;
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -328,15 +332,15 @@
             flex: 1;
             text-align: center;
             background: #1e293b;
-            padding: 6px;
+            padding: 5px;
             border-radius: 6px;
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .sidebar-qrcode-box img {
             width: 100%;
-            max-width: 85px;
-            height: 85px;
+            max-width: 78px;
+            height: 78px;
             object-fit: contain;
             border-radius: 4px;
             display: block;
@@ -350,29 +354,33 @@
             display: block;
         }
 
-        /* 右侧主要区域 */
+        /* 右侧主要区域：减少留白，最大化商品/内容展示区 */
         .main-wrapper {
             flex: 1;
             display: flex;
             flex-direction: column;
+            height: 100vh;
             min-height: 100vh;
-            background-color: #f8fafc;
+            background-color: #ffffff;
+            overflow: hidden;
         }
 
         .top-banner {
             background-color: #ffffff;
             border-bottom: 1px solid #e2e8f0;
-            padding: 12px 20px;
+            padding: 8px 16px;
             font-size: 13px;
+            line-height: 1.4;
             color: #475569;
             flex-shrink: 0;
         }
 
         .content-area {
+            flex: 1;
             width: 100%;
-            height: calc(100vh - 45px - 45px);
-            min-height: 500px;
+            min-height: 0;
             position: relative;
+            background-color: #ffffff;
         }
 
         iframe {
@@ -380,10 +388,11 @@
             height: 100%;
             border: none;
             display: block;
+            background-color: #ffffff;
         }
 
         .global-footer {
-            height: 45px;
+            height: 36px;
             background-color: #0f172a;
             color: #94a3b8;
             border-top: 1px solid #1e293b;
@@ -613,6 +622,8 @@
             .nav-group-title, .sidebar-footer, .top-banner, .global-footer, .sidebar-slider-section { display: none; }
             .nav-list { flex-direction: row; padding: 0 12px 8px 12px; gap: 6px; overflow-x: auto; }
             .nav-item { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+            .main-wrapper { height: auto; min-height: calc(100vh - 90px); }
+            .content-area { height: calc(100vh - 110px); min-height: 520px; }
             .ai-chat-widget { bottom: 15px; left: 15px; }
             .ai-chat-window { width: calc(100vw - 30px); height: 480px; bottom: 55px; }
         }
@@ -665,7 +676,7 @@
 
             <!-- 左侧空白区域：读取 Articles/ 文章标题并自动幻灯片轮播 -->
             <div class="sidebar-slider-section" id="articleSliderSection">
-                <div class="nav-group-title" style="padding: 0 0 8px 0;">
+                <div class="nav-group-title" style="padding: 0 0 6px 0;">
                     <span>📑 Articles 文章轮播</span>
                     <span class="slider-counter" id="slideCounter">1 / 1</span>
                 </div>
