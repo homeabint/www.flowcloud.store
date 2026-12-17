@@ -163,7 +163,7 @@
             color: #2563eb;
         }
 
-        /* 幻灯片式自动切换文章目录区域（上下高度与间距提升约 2 倍） */
+        /* 幻灯片式自动切换文章目录区域 */
         .sidebar-slider-section {
             flex: 1;
             min-height: 0;
@@ -354,7 +354,7 @@
             display: block;
         }
 
-        /* 右侧主要区域：减少留白，最大化商品/内容展示区 */
+        /* 右侧主要区域 */
         .main-wrapper {
             flex: 1;
             display: flex;
@@ -427,7 +427,7 @@
             text-decoration: underline;
         }
 
-        /* AI 客服组件（确保最高层级与点击响应） */
+        /* AI 客服组件 */
         .ai-chat-widget {
             position: fixed;
             bottom: 20px;
@@ -634,7 +634,7 @@
             flex-shrink: 0;
         }
 
-        /* 移动端自适应优化 */
+        /* 移动端：号卡商城排在最上面，下方依次为快捷导航、文章轮播与客服 */
         @media (max-width: 768px) {
             .app-container {
                 flex-direction: column;
@@ -642,23 +642,36 @@
                 min-height: 100dvh;
             }
 
+            /* 商城主区排在最上方 */
+            .main-wrapper {
+                order: 1;
+                height: auto;
+                min-height: auto;
+                overflow: visible;
+            }
+
+            /* 侧边栏（导航、文章轮播、客服）排在商城下方 */
             .sidebar {
+                order: 2;
                 width: 100%;
                 height: auto;
                 position: static;
                 overflow: visible;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+                box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.12);
+                display: flex;
+                flex-direction: column;
             }
 
             .brand-logo-card {
+                order: 1;
                 margin: 10px 12px 6px 12px;
                 padding: 8px 12px;
                 gap: 10px;
             }
 
             .logo-box {
-                width: 36px;
-                height: 36px;
+                width: 34px;
+                height: 34px;
             }
 
             .brand-name {
@@ -666,11 +679,13 @@
             }
 
             .nav-group-title {
+                order: 2;
                 padding: 6px 12px 4px 12px;
                 font-size: 11px;
             }
 
             .nav-list {
+                order: 3;
                 flex-direction: row;
                 padding: 0 12px 8px 12px;
                 gap: 6px;
@@ -696,10 +711,10 @@
                 padding: 1px 5px;
             }
 
-            /* 移动端保留文章轮播，紧凑排布不占过多垂直空间 */
             .sidebar-slider-section {
+                order: 4;
                 flex: none;
-                margin: 4px 12px 8px 12px;
+                margin: 6px 12px 8px 12px;
                 padding-top: 8px;
                 padding-bottom: 4px;
                 gap: 6px;
@@ -712,7 +727,7 @@
             }
 
             .slide-title {
-                font-size: 14px;
+                font-size: 13.5px;
             }
 
             .slide-desc {
@@ -724,21 +739,15 @@
                 margin-top: 4px;
             }
 
-            /* 移动端底部客服栏紧凑展示，留出右下/左下按钮空间 */
             .sidebar-footer {
+                order: 5;
                 margin-top: 0;
-                padding: 8px 12px 12px 12px;
+                padding: 8px 12px 14px 12px;
             }
 
             .sidebar-qrcode-box img {
-                max-width: 64px;
-                height: 64px;
-            }
-
-            .main-wrapper {
-                height: auto;
-                min-height: auto;
-                overflow: visible;
+                max-width: 60px;
+                height: 60px;
             }
 
             .top-banner {
@@ -758,8 +767,8 @@
             }
 
             .content-area {
-                height: 72dvh;
-                min-height: 460px;
+                height: 78dvh;
+                min-height: 520px;
             }
 
             .global-footer {
@@ -773,19 +782,19 @@
             }
 
             .ai-chat-widget {
-                bottom: calc(12px + env(safe-area-inset-bottom));
+                bottom: calc(14px + env(safe-area-inset-bottom));
                 left: 12px;
             }
 
             .ai-chat-toggle-btn {
-                padding: 9px 14px;
-                font-size: 12.5px;
-                gap: 8px;
+                padding: 8px 13px;
+                font-size: 12px;
+                gap: 7px;
             }
 
             .ai-chat-window {
                 left: 0;
-                bottom: 48px;
+                bottom: 44px;
                 width: calc(100vw - 24px);
                 height: 440px;
                 max-height: calc(100dvh - 120px);
@@ -838,7 +847,7 @@
                 </li>
             </ul>
 
-            <!-- 左侧空白区域：读取 Articles/ 文章标题并自动幻灯片轮播 -->
+            <!-- 读取 Articles/ 文章标题并自动幻灯片轮播 -->
             <div class="sidebar-slider-section" id="articleSliderSection">
                 <div class="nav-group-title" style="padding: 0 0 6px 0;">
                     <span>📑 问题帮助中心</span>
@@ -871,7 +880,7 @@
             </div>
         </aside>
 
-        <!-- 右侧主要区域 -->
+        <!-- 右侧主要区域（移动端优先排在最上方） -->
         <main class="main-wrapper">
             <div class="top-banner">
                 <h1>极速流动云 - 正规大流量卡选号与激活指南</h1>
