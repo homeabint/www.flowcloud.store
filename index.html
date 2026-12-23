@@ -23,7 +23,6 @@
 .service-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:15px}.service-card{border-radius:17px;padding:21px;background:#fff;border:1px solid var(--line)}.service-card h3{margin:0 0 8px;font-size:16px}.service-card p{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 15px}.service-links{display:flex;flex-wrap:wrap;gap:8px}.service-links a{background:#f2f6fc;color:#48617f;padding:8px 11px;border-radius:8px;font-size:11px}.service-links a:hover{background:#e6f0ff;color:var(--blue)}.notice{background:linear-gradient(110deg,#fff8e9,#fff);border:1px solid #f5e8c9;border-radius:15px;padding:15px 18px;color:#7b5a21;font-size:12px;line-height:1.8;margin-top:17px}
 .footer{margin-top:25px;background:#0e2447;color:#d0dced;padding:30px 0 20px}.footer-main{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer-brand{max-width:420px}.footer-brand strong{font-size:18px;color:white}.footer-brand p{font-size:12px;line-height:1.8;color:#a9bad2}.footer-links{display:flex;gap:22px;flex-wrap:wrap}.footer-links a{font-size:12px;color:#d0dced}.copyright{border-top:1px solid #ffffff1c;margin-top:22px;padding-top:15px;text-align:center;font-size:11px;color:#8fa3bf}
 
-
 /* 号卡资讯栏 */
 .news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .news-item{display:flex;align-items:flex-start;gap:11px;min-width:0;padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:13px;transition:.18s}
@@ -47,12 +46,13 @@
 .carousel-tab{min-width:0;border:1px solid var(--line);background:#f8fafd;border-radius:12px;padding:10px 6px;color:#405875;cursor:pointer;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px}
 .carousel-tab .tab-ico{font-size:21px;line-height:1.2}
 .carousel-tab.active{background:#edf5ff;border-color:#1769e0;color:#145bc0;box-shadow:0 4px 12px #1769e01a;font-weight:700}
-.carousel-tools{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.carousel-tools{display:flex;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap}
 .carousel-tools strong{font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.carousel-tools button{border:0;border-radius:20px;padding:8px 13px;font-size:12px;cursor:pointer}
+.carousel-tools button,.carousel-tools a{border:0;border-radius:20px;padding:8px 13px;font-size:12px;cursor:pointer}
 .carousel-pause{background:#eaf2ff;color:#145bc0}
 .carousel-open{background:#1769e0;color:#fff;text-decoration:none}
-.carousel-stage{height:min(72vh,780px);min-height:480px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;position:relative}
+.carousel-stage{height:1680px;min-height:1200px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;position:relative;transition:height .25s ease}
+.carousel-stage.expanded{height:2800px}
 .carousel-stage iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 .carousel-progress{height:4px;background:#e8eef7;border-radius:9px;overflow:hidden;margin-top:10px}
 .carousel-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1769e0,#27b8d5);border-radius:9px}
@@ -64,10 +64,11 @@
  .carousel-tabs{gap:6px;margin:0 -2px 10px}
  .carousel-tab{min-width:76px;padding:9px 5px;border-radius:10px;font-size:11px}
  .carousel-tab .tab-ico{font-size:19px}
- .carousel-tools{gap:6px;flex-wrap:wrap}
+ .carousel-tools{gap:6px}
  .carousel-tools strong{flex-basis:100%;font-size:13px}
- .carousel-tools button{padding:8px 11px;font-size:11px}
- .carousel-stage{height:70dvh;min-height:420px;max-height:760px;border-radius:11px}
+ .carousel-tools button,.carousel-tools a{padding:8px 11px;font-size:11px}
+ .carousel-stage{height:1400px;min-height:1100px;border-radius:11px}
+ .carousel-stage.expanded{height:2300px}
  .carousel-caption{font-size:10px}
  .hero-mark{right:3%;width:82px;height:82px;font-size:32px}
  .hero h1{font-size:23px;max-width:82%}
@@ -105,7 +106,7 @@
 <section class="section carousel-section" id="siteCarousel">
  <div class="container">
   <div class="section-head">
-   <div><h2>业务平台快捷浏览</h2><p>下方窗口自动轮播，办理业务前可暂停切换</p></div>
+   <div><h2>业务平台快捷浏览</h2><p>下方窗口自动轮播，点击或操作后自动切换会暂停</p></div>
   </div>
   <div class="site-carousel">
    <div class="carousel-tabs" id="carouselTabs">
@@ -118,26 +119,27 @@
     <button class="carousel-tab" type="button" data-index="6"><span class="tab-ico">📡</span><span>通信服务</span></button>
    </div>
    <div class="carousel-tools">
-    <strong id="carouselTitle">KSJ 号卡平台</strong>
+    <strong id="carouselTitle">优选号卡入口</strong>
     <button class="carousel-pause" id="carouselToggle" type="button">暂停轮播</button>
     <button class="carousel-pause" id="carouselPrev" type="button">上一站</button>
     <button class="carousel-pause" id="carouselNext" type="button">下一站</button>
-    <a class="carousel-open" id="carouselOpen" href="https://web.haokalingqu.com/home/c902fa27e49ded12" target="_blank" rel="noopener noreferrer">新窗口打开 ↗</a>
+    <button class="carousel-pause" id="carouselExpand" type="button">加长显示</button>
+    <a class="carousel-open" id="carouselOpen" href="https://web.haokalingqu.com/home/c902fa27e49ded12" target="_blank" rel="noopener noreferrer">打开 ↗</a>
    </div>
-   <div class="carousel-stage"><iframe id="carouselFrame" title="号卡业务平台轮播窗口" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+   <div class="carousel-stage" id="carouselStage"><iframe id="carouselFrame" title="号卡业务平台轮播窗口" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
    <div class="carousel-progress"><span id="carouselProgress"></span></div>
-   <div class="carousel-caption" id="carouselStatus" aria-live="polite">正在尝试加载业务平台。若页面空白或提示拒绝嵌入，请使用“新窗口打开”。</div>
+   <div class="carousel-caption" id="carouselStatus" aria-live="polite">正在尝试加载业务平台。</div>
   </div>
  </div>
 </section>
 <section class="section" id="platforms"><div class="container"><div class="section-head"><div><h2>号卡业务平台</h2><p>以下为你提供的 7 个业务网址，点击可在本站内尝试打开</p></div><a class="more" href="#services">查看服务说明　→</a></div><div class="feature-grid" id="platformGrid">
-<article class="feature" data-search="ksj 流动云 号卡平台"><div class="feature-top"><div class="feature-icon">💎</div><span class="tag">精选入口</span></div><h3>KSJ 号卡平台</h3><p>进入号卡业务页面，查看平台提供的选号与办理服务。</p><div class="feature-foot"><span>业务平台 · 01</span><button onclick="openPlatform(0)">进入平台 →</button></div></article>
-<article class="feature" data-search="hk 特惠 套餐"><div class="feature-top"><div class="feature-icon">🔥</div><span class="tag">优惠专区</span></div><h3>HK 特惠套餐</h3><p>打开对应业务入口，具体套餐与活动信息以页面为准。</p><div class="feature-foot"><span>业务平台 · 02</span><button onclick="openPlatform(1)">进入平台 →</button></div></article>
-<article class="feature" data-search="lxhk 优选 商城"><div class="feature-top"><div class="feature-icon">🛍️</div><span class="tag">商城入口</span></div><h3>LXHK 优选商城</h3><p>进入商城页面浏览可办理业务及相关说明。</p><div class="feature-foot"><span>业务平台 · 03</span><button onclick="openPlatform(2)">进入平台 →</button></div></article>
-<article class="feature" data-search="gchk 快速 办理"><div class="feature-top"><div class="feature-icon">⚡</div><span class="tag">快速办理</span></div><h3>GCHK 办理通道</h3><p>快速打开对应 H5 业务页面，办理规则以平台展示为准。</p><div class="feature-foot"><span>业务平台 · 04</span><button onclick="openPlatform(3)">进入平台 →</button></div></article>
-<article class="feature" data-search="kdd 号卡 服务"><div class="feature-top"><div class="feature-icon">📲</div><span class="tag">业务直达</span></div><h3>KDD 号卡服务</h3><p>进入号卡服务页面，查看当前开放的业务功能。</p><div class="feature-foot"><span>业务平台 · 05</span><button onclick="openPlatform(4)">进入平台 →</button></div></article>
-<article class="feature" data-search="jhtx 号卡 通道"><div class="feature-top"><div class="feature-icon">🚀</div><span class="tag">快捷入口</span></div><h3>JHTX 业务通道</h3><p>打开对应服务页面，具体可用功能以目标网站为准。</p><div class="feature-foot"><span>业务平台 · 06</span><button onclick="openPlatform(5)">进入平台 →</button></div></article>
-<article class="feature" data-search="10010hk 联通 入口"><div class="feature-top"><div class="feature-icon">📡</div><span class="tag">通信服务</span></div><h3>10010HK 服务入口</h3><p>进入通信业务页面，查看网站提供的服务与办理指引。</p><div class="feature-foot"><span>业务平台 · 07</span><button onclick="openPlatform(6)">进入平台 →</button></div></article>
+<article class="feature" data-search="优选号卡 流动云 号卡平台"><div class="feature-top"><div class="feature-icon">💎</div><span class="tag">精选入口</span></div><h3>优选号卡入口</h3><p>进入号卡业务页面，查看平台提供的选号与办理服务。</p><div class="feature-foot"><span>业务平台 · 01</span><button onclick="openPlatform(0)">进入平台 →</button></div></article>
+<article class="feature" data-search="优惠套餐 特惠 套餐"><div class="feature-top"><div class="feature-icon">🔥</div><span class="tag">优惠专区</span></div><h3>优惠套餐入口</h3><p>打开对应业务入口，具体套餐与活动信息以页面为准。</p><div class="feature-foot"><span>业务平台 · 02</span><button onclick="openPlatform(1)">进入平台 →</button></div></article>
+<article class="feature" data-search="优选商城 商城"><div class="feature-top"><div class="feature-icon">🛍️</div><span class="tag">商城入口</span></div><h3>优选商城入口</h3><p>进入商城页面浏览可办理业务及相关说明。</p><div class="feature-foot"><span>业务平台 · 03</span><button onclick="openPlatform(2)">进入平台 →</button></div></article>
+<article class="feature" data-search="快速办理 通道"><div class="feature-top"><div class="feature-icon">⚡</div><span class="tag">快速办理</span></div><h3>快速办理通道</h3><p>快速打开对应 H5 业务页面，办理规则以平台展示为准。</p><div class="feature-foot"><span>业务平台 · 04</span><button onclick="openPlatform(3)">进入平台 →</button></div></article>
+<article class="feature" data-search="订单服务 号卡 服务"><div class="feature-top"><div class="feature-icon">📲</div><span class="tag">业务直达</span></div><h3>订单服务入口</h3><p>进入号卡服务页面，查看当前开放的业务功能。</p><div class="feature-foot"><span>业务平台 · 05</span><button onclick="openPlatform(4)">进入平台 →</button></div></article>
+<article class="feature" data-search="业务通道 号卡 通道"><div class="feature-top"><div class="feature-icon">🚀</div><span class="tag">快捷入口</span></div><h3>业务办理通道</h3><p>打开对应服务页面，具体可用功能以目标网站为准。</p><div class="feature-foot"><span>业务平台 · 06</span><button onclick="openPlatform(5)">进入平台 →</button></div></article>
+<article class="feature" data-search="通信服务 联通 入口"><div class="feature-top"><div class="feature-icon">📡</div><span class="tag">通信服务</span></div><h3>通信服务入口</h3><p>进入通信业务页面，查看网站提供的服务与办理指引。</p><div class="feature-foot"><span>业务平台 · 07</span><button onclick="openPlatform(6)">进入平台 →</button></div></article>
 </div><div class="notice">温馨提示：各业务平台为外部网站，套餐资费、年龄要求、配送地区、合约期限及首充规则以对应平台和运营商实际公示为准。请认真阅读办理须知，并通过正规渠道提交真实资料。</div></div></section>
 <section class="section" id="services"><div class="container"><div class="section-head"><div><h2>办理与服务</h2><p>常用服务入口与办理前提示</p></div></div><div class="service-grid"><div class="service-card"><h3>📋 办理前请留意</h3><p>办理前请确认套餐资费、优惠期限、合约要求、年龄限制及可配送地区；涉及实名登记时，请按运营商要求填写本人真实资料。</p><div class="service-links"><a href="#platforms">选择业务平台</a><a href="#help">查看常见问题</a></div></div><div class="service-card"><h3>📦 订单与物流</h3><p>订单状态、审核进度、物流信息及激活要求，请以提交订单的平台或运营商通知为准。</p><div class="service-links"><a href="#platforms">进入订单相关平台</a><a href="#help">咨询客服</a></div></div><div class="service-card"><h3>💬 客服支持</h3><p>如需人工协助，可先使用在线客服，或通过以下二维码联系人工客服。客服时间：08:00-22:00。</p><div class="service-links"><a href="javascript:void(0)" onclick="toggleChat()">打开在线客服</a><a href="Articles/faq.html">常见问题</a></div><div class="contact-qr"><a href="image/wechat.png" target="_blank" rel="noopener"><img src="image/wechat.png" alt="微信客服二维码"><span>微信客服</span></a><a href="image/qq.jpg" target="_blank" rel="noopener"><img src="image/qq.jpg" alt="QQ客服二维码"><span>QQ客服</span></a></div></div></div></div></section>
 <section class="section" id="news"><div class="container"><div class="section-head"><div><h2>号卡资讯</h2><p>选号办理、套餐规则、实名激活与用卡知识</p></div><a class="more" href="seo%20articles/haoka-001.html">阅读资讯 →</a></div><div class="news-grid"><a class="news-item" href="seo%20articles/haoka-001.html"><span class="news-num">01</span><span class="news-copy"><strong>大流量卡办理避坑指南：通用流量与定向流量到底怎么区分</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-002.html"><span class="news-num">02</span><span class="news-copy"><strong>长期低月租流量卡怎么选：看懂优惠期、续约规则与原价恢复</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-003.html"><span class="news-num">03</span><span class="news-copy"><strong>学生党大流量卡选购攻略：宿舍没Wi-Fi或校园网不稳定怎么配卡</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-004.html"><span class="news-num">04</span><span class="news-copy"><strong>外卖骑手与网约车司机流量卡怎么选：导航、接单与通话需求兼顾</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-005.html"><span class="news-num">05</span><span class="news-copy"><strong>双卡双待省钱方案：主卡保号 + 大流量副卡怎么搭配更划算</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-006.html"><span class="news-num">06</span><span class="news-copy"><strong>号卡上门激活与实名认证全流程：收到快递后该注意什么</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-007.html"><span class="news-num">07</span><span class="news-copy"><strong>合约期与违约金怎么看：办理大流量卡前先弄清销户规则</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-008.html"><span class="news-num">08</span><span class="news-copy"><strong>异地销户与携号转网注意事项：换号前必须提前处理的事项</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-009.html"><span class="news-num">09</span><span class="news-copy"><strong>直播剪辑与远程办公用卡指南：上行速率、热点分享与流量稳定性</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-010.html"><span class="news-num">10</span><span class="news-copy"><strong>线上办流量卡防骗清单：识别虚标流量、物联卡与非正规渠道</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-011.html"><span class="news-num">11</span><span class="news-copy"><strong>流量卡归属地怎么选：归属地对网速、漫游与售后有什么实际影响</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-012.html"><span class="news-num">12</span><span class="news-copy"><strong>流量卡达量限速与断网机制详解：刷视频卡顿往往是触发了哪条规则</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-013.html"><span class="news-num">13</span><span class="news-copy"><strong>首充返费与话费赠金避坑：分月返还、秒到账与违约条款怎么看</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-014.html"><span class="news-num">14</span><span class="news-copy"><strong>一张身份证能办几张电话卡：实名上限、销户释放与副卡占额说明</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-015.html"><span class="news-num">15</span><span class="news-copy"><strong>出差与自驾游用卡指南：高速服务区、景区与跨省信号怎么选</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-016.html"><span class="news-num">16</span><span class="news-copy"><strong>租房党省钱上网方案：大流量卡 + 随身Wi-Fi 还是办宽带更划算</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-017.html"><span class="news-num">17</span><span class="news-copy"><strong>号卡快递拒收与未激活会怎样：订单取消、征信与再次申领提醒</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-018.html"><span class="news-num">18</span><span class="news-copy"><strong>父母长辈用卡怎么选：防骚扰、少套路与低月租保号优先原则</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-019.html"><span class="news-num">19</span><span class="news-copy"><strong>副卡与亲情号规则科普：共享流量池、主卡责任与办理门槛</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-020.html"><span class="news-num">20</span><span class="news-copy"><strong>办卡后必做的 5 项检查：查套餐、测网速、核首充与防扣费</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-021.html"><span class="news-num">21</span><span class="news-copy"><strong>5G黄金速率与优享速率区别：大流量卡网速标称怎么看才不踩坑</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-022.html"><span class="news-num">22</span><span class="news-copy"><strong>流量卡怎么查询结转规则：月底用不完的通用流量会清零吗</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-023.html"><span class="news-num">23</span><span class="news-copy"><strong>手机热点共享流量注意事项：给电脑和平板开热点为什么掉量特别快</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-024.html"><span class="news-num">24</span><span class="news-copy"><strong>大流量卡首月按天折算怎么算：为什么刚激活几天就被扣了月租</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-025.html"><span class="news-num">25</span><span class="news-copy"><strong>老用户降档保号实操思路：保留原号码的同时把每月话费降下来</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-026.html"><span class="news-num">26</span><span class="news-copy"><strong>大流量卡支持哪些设备使用：手机、平板、随身设备与路由器兼容性</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-027.html"><span class="news-num">27</span><span class="news-copy"><strong>号卡实名二次认证怎么回事：触发原因、解除流程与防断网提醒</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-028.html"><span class="news-num">28</span><span class="news-copy"><strong>校园卡与互联网大流量卡怎么选：入学季与毕业后长期使用对比</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-029.html"><span class="news-num">29</span><span class="news-copy"><strong>大流量卡办理年龄限制说明：未成年、大学生与高龄用户如何合规申领</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-030.html"><span class="news-num">30</span><span class="news-copy"><strong>大流量卡选购全流程总结：从估算用量到激活对账的 4 步避坑法</strong><small>号卡知识 · 办理指南</small></span></a></div><div class="news-tip">温馨提示：资讯内容仅作办理知识参考，具体套餐资费、优惠期限、办理条件及业务规则，请以运营商和对应业务平台最新公示为准。</div></div></section>
@@ -145,66 +147,101 @@
 </main>
 <footer class="footer"><div class="container"><div class="footer-main"><div class="footer-brand"><strong>极速流动云</strong><p>SPEED FLOW CLOUD<br>号卡服务入口与办理指南。本站提供业务导航，具体产品及服务由对应业务平台提供。</p></div><div class="footer-links"><a href="#home">返回首页</a><a href="#platforms">业务平台</a><a href="#services">办理服务</a><a href="#news">号卡资讯</a><a href="#help">帮助中心</a><a href="Articles/recharge.html">首充说明</a><a href="Articles/faq.html">常见问题</a></div></div><div class="copyright">Copyright © 2026 极速流动云 版权所有　｜　备案/许可证编号：蜀ICP备2026063581号</div></div></footer>
 
-<div class="viewer" id="viewer" aria-hidden="true"><div class="viewerbar"><button class="backbtn" onclick="closeViewer()">← 返回首页</button><strong id="viewerTitle">业务平台</strong><span class="viewer-note" id="viewerStatus">正在加载</span><a class="openbtn" id="openOriginal" href="#" target="_blank" rel="noopener">新窗口打开 ↗</a></div><iframe id="siteFrame" title="外部业务平台" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="viewer" id="viewer" aria-hidden="true"><div class="viewerbar"><button class="backbtn" onclick="closeViewer()">← 返回首页</button><strong id="viewerTitle">业务平台</strong><span class="viewer-note" id="viewerStatus">正在加载</span><a class="openbtn" id="openOriginal" href="#" target="_blank" rel="noopener">打开 ↗</a></div><iframe id="siteFrame" title="外部业务平台" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <button class="chat-launch" onclick="toggleChat()">🤖 在线客服</button><div class="chatbox" id="chatbox"><div class="chathead"><span>极速流动云客服助手</span><button onclick="toggleChat()">×</button></div><div class="chatbody" id="chatbody"><div class="bubble">您好！欢迎咨询极速流动云。关于套餐、办理进度、快递配送或激活问题，可以先查看下方常见问题。具体业务请以对应平台及运营商规则为准。</div></div><div class="quick"><button onclick="quickAsk('办卡需要多久？')">办卡要多久</button><button onclick="quickAsk('发什么快递？')">发什么快递</button><button onclick="quickAsk('如何激活？')">如何激活</button><button onclick="quickAsk('订单怎么查询？')">订单查询</button></div><div class="chatinput"><input id="chatInput" placeholder="输入问题..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">发送</button></div></div>
 <script>
 const platforms=[
- {name:'KSJ 号卡平台',url:'https://web.haokalingqu.com/home/c902fa27e49ded12'},
- {name:'HK 特惠套餐',url:'https://ym3.ksjhaoka.com/?s=fphsL5K6411798'},
- {name:'LXHK 优选商城',url:'https://www.haokaxinyao.com/#/pages/sales_index/my_store?mall_id=VO61XQyp%2FUao%2FQPEWWaQ3A%3D%3D'},
- {name:'GCHK 办理通道',url:'https://h5.vip-mi.cn/index?k=elIwcVpVNnlkRkU9'},
- {name:'KDD 号卡服务',url:'https://haoka.kakatx.com/web/#/pages/index/index?token=MjE1MzAzfDE3OTgwMTY4MTk3NjVoYW9rYTY2Ng&viewRole=user'},
- {name:'JHTX 业务通道',url:'https://ka.dandanhou.net/index?k=MExDNGVVRVpKeXM9'},
- {name:'10010HK 服务入口',url:'https://10010hk.cn/s/bWp238Tv'}
+ {name:'优选号卡入口',url:'https://web.haokalingqu.com/home/c902fa27e49ded12'},
+ {name:'优惠套餐入口',url:'https://ym3.ksjhaoka.com/?s=fphsL5K6411798'},
+ {name:'优选商城入口',url:'https://www.haokaxinyao.com/#/pages/sales_index/my_store?mall_id=VO61XQyp%2FUao%2FQPEWWaQ3A%3D%3D'},
+ {name:'快速办理通道',url:'https://h5.vip-mi.cn/index?k=elIwcVpVNnlkRkU9'},
+ {name:'订单服务入口',url:'https://haoka.kakatx.com/web/#/pages/index/index?token=MjE1MzAzfDE3OTgwMTY4MTk3NjVoYW9rYTY2Ng&viewRole=user'},
+ {name:'业务办理通道',url:'https://ka.dandanhou.net/index?k=MExDNGVVRVpKeXM9'},
+ {name:'通信服务入口',url:'https://10010hk.cn/s/bWp238Tv'}
 ];
 
-// 七站轮播：每站停留 10 秒；手动选择、暂停按钮和窗口交互均会暂停自动切换。
-const carouselState={index:0,paused:false,timer:null};
+const carouselState={index:0,paused:false,lockedByUser:false,timer:null};
 const carouselDelay=10000;
+const carouselSection=document.getElementById('siteCarousel');
+const carouselStage=document.getElementById('carouselStage');
 const carouselFrame=document.getElementById('carouselFrame');
 const carouselTabs=[...document.querySelectorAll('.carousel-tab')];
-const carouselNames=platforms.map(p=>p.name);
+
 function resetCarouselProgress(){
  const bar=document.getElementById('carouselProgress');
  bar.style.transition='none';bar.style.width='0%';
+ if(carouselState.paused||carouselState.lockedByUser)return;
  requestAnimationFrame(()=>{requestAnimationFrame(()=>{
-  if(!carouselState.paused){bar.style.transition='width 10s linear';bar.style.width='100%';}
+  if(!carouselState.paused&&!carouselState.lockedByUser){
+   bar.style.transition='width 10s linear';bar.style.width='100%';
+  }
  });});
 }
+
+function stopCarouselTimer(){
+ clearInterval(carouselState.timer);
+ carouselState.timer=null;
+ const bar=document.getElementById('carouselProgress');
+ bar.style.transition='none';bar.style.width='0%';
+}
+
+function pauseCarousel(lockByUser=false){
+ carouselState.paused=true;
+ if(lockByUser)carouselState.lockedByUser=true;
+ stopCarouselTimer();
+ document.getElementById('carouselToggle').textContent='继续轮播';
+}
+
+function startCarousel(){
+ carouselState.paused=false;
+ carouselState.lockedByUser=false;
+ stopCarouselTimer();
+ document.getElementById('carouselToggle').textContent='暂停轮播';
+ resetCarouselProgress();
+ carouselState.timer=setInterval(()=>showCarousel(carouselState.index+1,false),carouselDelay);
+}
+
 function showCarousel(index,manual=false){
  carouselState.index=(index+platforms.length)%platforms.length;
  const p=platforms[carouselState.index];
  carouselFrame.src=p.url;
  document.getElementById('carouselTitle').textContent=p.name;
  document.getElementById('carouselOpen').href=p.url;
- document.getElementById('carouselStatus').textContent='正在尝试加载：'+p.name+'。若页面空白或拒绝嵌入，请新窗口打开。';
- carouselTabs.forEach((tab,i)=>{tab.classList.toggle('active',i===carouselState.index);tab.setAttribute('aria-pressed',i===carouselState.index?'true':'false');});
- if(manual)pauseCarousel();
+ document.getElementById('carouselStatus').textContent='正在加载：'+p.name;
+ carouselTabs.forEach((tab,i)=>{
+  tab.classList.toggle('active',i===carouselState.index);
+  tab.setAttribute('aria-pressed',i===carouselState.index?'true':'false');
+ });
+ if(manual)pauseCarousel(true);
  else resetCarouselProgress();
 }
-function pauseCarousel(){
- carouselState.paused=true;
- clearInterval(carouselState.timer);carouselState.timer=null;
- document.getElementById('carouselToggle').textContent='继续轮播';
- const bar=document.getElementById('carouselProgress');
- bar.style.transition='none';bar.style.width='0%';
-}
-function startCarousel(){
- carouselState.paused=false;
- clearInterval(carouselState.timer);
- document.getElementById('carouselToggle').textContent='暂停轮播';
- resetCarouselProgress();
- carouselState.timer=setInterval(()=>showCarousel(carouselState.index+1,false),carouselDelay);
-}
-document.getElementById('carouselToggle').addEventListener('click',()=>carouselState.paused?startCarousel():pauseCarousel());
+
+document.getElementById('carouselToggle').addEventListener('click',()=>{
+ if(carouselState.paused||carouselState.lockedByUser)startCarousel();
+ else pauseCarousel(true);
+});
 document.getElementById('carouselPrev').addEventListener('click',()=>showCarousel(carouselState.index-1,true));
 document.getElementById('carouselNext').addEventListener('click',()=>showCarousel(carouselState.index+1,true));
+document.getElementById('carouselExpand').addEventListener('click',()=>{
+ const expanded=carouselStage.classList.toggle('expanded');
+ document.getElementById('carouselExpand').textContent=expanded?'恢复高度':'加长显示';
+ pauseCarousel(true);
+});
 carouselTabs.forEach(tab=>tab.addEventListener('click',()=>showCarousel(Number(tab.dataset.index),true)));
-carouselFrame.addEventListener('focus',pauseCarousel);
-carouselFrame.addEventListener('load',()=>{document.getElementById('carouselStatus').textContent='已触发加载事件；请确认网页内容正常显示，跨域限制可能导致无法嵌入。';});
-showCarousel(0,false);startCarousel();
 
-function openPlatform(i){const p=platforms[i];if(!p)return;const v=document.getElementById('viewer'),f=document.getElementById('siteFrame');document.getElementById('viewerTitle').textContent=p.name;document.getElementById('viewerStatus').textContent='正在尝试加载…';document.getElementById('openOriginal').href=p.url;v.classList.add('open');v.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';f.onload=()=>document.getElementById('viewerStatus').textContent='加载事件已触发；如空白或拒绝显示，请新窗口打开';f.onerror=()=>document.getElementById('viewerStatus').textContent='加载失败，请新窗口打开';f.src=p.url;}
+carouselSection.addEventListener('pointerdown',()=>pauseCarousel(true),true);
+carouselFrame.addEventListener('focus',()=>pauseCarousel(true));
+window.addEventListener('blur',()=>{
+ if(document.activeElement===carouselFrame)pauseCarousel(true);
+});
+carouselFrame.addEventListener('load',()=>{
+ document.getElementById('carouselStatus').textContent='已触发加载事件';
+});
+
+showCarousel(0,false);
+startCarousel();
+
+function openPlatform(i){const p=platforms[i];if(!p)return;const v=document.getElementById('viewer'),f=document.getElementById('siteFrame');document.getElementById('viewerTitle').textContent=p.name;document.getElementById('viewerStatus').textContent='正在加载…';document.getElementById('openOriginal').href=p.url;v.classList.add('open');v.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';f.onload=()=>document.getElementById('viewerStatus').textContent='已触发加载事件';f.onerror=()=>document.getElementById('viewerStatus').textContent='加载失败';f.src=p.url;}
 function closeViewer(){const v=document.getElementById('viewer');v.classList.remove('open');v.setAttribute('aria-hidden','true');document.body.style.overflow='';document.getElementById('siteFrame').src='about:blank';}
 document.getElementById('searchInput').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#platformGrid .feature').forEach(card=>{card.style.display=(!q||card.dataset.search.toLowerCase().includes(q)||card.innerText.toLowerCase().includes(q))?'flex':'none';});});
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('mainNav').classList.toggle('show'));
