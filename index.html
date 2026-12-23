@@ -1,1149 +1,218 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>极速流动云 - SPEED FLOW CLOUD 号卡服务平台</title>
-    <meta name="keywords" content="极速流动云,SPEED FLOW CLOUD,号卡服务平台,流量卡办理,大流量卡推荐,电信联通移动广电流量卡,网上选号办卡,流量卡激活教程,订单查询">
-    <meta name="description" content="极速流动云号卡服务平台，提供正规大流量卡选号办理、激活说明、首充规则、京东/顺丰包邮发货查询及常见问题指南。">
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html, body {
-            width: 100%;
-            height: 100%;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: #f4f6f9;
-            color: #333;
-            overflow-x: hidden;
-        }
-
-        .app-container {
-            display: flex;
-            width: 100vw;
-            min-height: 100vh;
-        }
-
-        /* 左侧侧边栏 */
-        .sidebar {
-            width: 260px;
-            background-color: #0f172a;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
-            z-index: 100;
-            flex-shrink: 0;
-            height: 100vh;
-            position: sticky;
-            top: 0;
-            overflow: hidden;
-        }
-
-        .brand-logo-card {
-            margin: 14px 16px;
-            padding: 10px 14px;
-            background: rgba(30, 41, 59, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            backdrop-filter: blur(8px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            flex-shrink: 0;
-        }
-
-        .logo-box {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            flex-shrink: 0;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .logo-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .brand-text-box {
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .brand-name {
-            font-size: 16px;
-            font-weight: 700;
-            color: #ffffff;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-        }
-
-        .brand-sub {
-            font-size: 9px;
-            color: #38bdf8;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            margin-top: 2px;
-            white-space: nowrap;
-        }
-
-        .nav-group-title {
-            padding: 8px 20px 6px 20px;
-            font-size: 12px;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .nav-list {
-            list-style: none;
-            padding: 0 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            flex-shrink: 0;
-        }
-
-        .nav-item {
-            width: 100%;
-            padding: 9px 14px;
-            border: none;
-            background: transparent;
-            color: #cbd5e1;
-            font-size: 13.5px;
-            font-weight: 500;
-            text-align: left;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .nav-item:hover {
-            background-color: #1e293b;
-            color: #ffffff;
-        }
-
-        .nav-item.active {
-            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-            color: #ffffff;
-            font-weight: 600;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
-        }
-
-        .badge {
-            font-size: 11px;
-            padding: 2px 6px;
-            border-radius: 10px;
-            background-color: #1e293b;
-            color: #94a3b8;
-        }
-
-        .nav-item.active .badge {
-            background-color: #ffffff;
-            color: #2563eb;
-        }
-
-        /* 幻灯片式自动切换文章目录区域 */
-        .sidebar-slider-section {
-            flex: 1;
-            min-height: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 10px;
-            margin: 14px 12px;
-            padding-top: 12px;
-            padding-bottom: 8px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .slider-counter {
-            font-size: 11px;
-            color: #38bdf8;
-            font-weight: 600;
-        }
-
-        .article-slide-card {
-            background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            border-radius: 10px;
-            min-height: 165px;
-            padding: 16px 14px;
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 8px;
-            cursor: pointer;
-            transition: border-color 0.25s ease, transform 0.25s ease;
-            animation: slideFadeIn 0.45s ease;
-        }
-
-        .article-slide-card.active {
-            display: flex;
-        }
-
-        .article-slide-card:hover {
-            border-color: #38bdf8;
-            transform: translateY(-1px);
-        }
-
-        @keyframes slideFadeIn {
-            from {
-                opacity: 0;
-                transform: translateX(12px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .slide-tag {
-            align-self: flex-start;
-            font-size: 10.5px;
-            padding: 2px 8px;
-            border-radius: 999px;
-            background: rgba(37, 99, 235, 0.25);
-            color: #7dd3fc;
-            font-weight: 600;
-        }
-
-        .slide-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: #f8fafc;
-            line-height: 1.4;
-        }
-
-        .slide-desc {
-            font-size: 12px;
-            color: #94a3b8;
-            line-height: 1.5;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .slide-action {
-            font-size: 12px;
-            color: #38bdf8;
-            font-weight: 500;
-            margin-top: 2px;
-        }
-
-        .slider-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: 6px;
-            padding: 0 2px;
-        }
-
-        .slide-btn {
-            background: #1e293b;
-            color: #cbd5e1;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 6px;
-            padding: 4px 10px;
-            font-size: 11px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .slide-btn:hover {
-            background: #2563eb;
-            color: #ffffff;
-        }
-
-        .slide-dots {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-        }
-
-        .slide-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #334155;
-            border: none;
-            cursor: pointer;
-            padding: 0;
-            transition: all 0.2s ease;
-        }
-
-        .slide-dot.active {
-            width: 14px;
-            border-radius: 4px;
-            background: #38bdf8;
-        }
-
-        /* 侧边栏底部：预留 85px 避让距离 */
-        .sidebar-footer {
-            margin-top: auto;
-            padding: 12px 16px 85px 16px;
-            border-top: 1px solid #1e293b;
-            font-size: 11px;
-            color: #94a3b8;
-            line-height: 1.4;
-            background-color: #0f172a;
-            flex-shrink: 0;
-        }
-
-        .sidebar-time-tips {
-            margin-bottom: 8px;
-            padding: 5px 8px;
-            background: rgba(30, 41, 59, 0.6);
-            border-radius: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            text-align: center;
-            color: #38bdf8;
-            font-weight: 600;
-        }
-
-        .sidebar-qrcode-container {
-            display: flex;
-            gap: 8px;
-            justify-content: space-between;
-        }
-
-        .sidebar-qrcode-box {
-            flex: 1;
-            text-align: center;
-            background: #1e293b;
-            padding: 5px;
-            border-radius: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .sidebar-qrcode-box img {
-            width: 100%;
-            max-width: 78px;
-            height: 78px;
-            object-fit: contain;
-            border-radius: 4px;
-            display: block;
-            margin: 0 auto;
-        }
-
-        .sidebar-qrcode-box span {
-            font-size: 10px;
-            color: #cbd5e1;
-            margin-top: 3px;
-            display: block;
-        }
-
-        /* 右侧主要区域 */
-        .main-wrapper {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            background-color: #f8fafc;
-        }
-
-        .top-banner {
-            background-color: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 8px 18px;
-            font-size: 12.5px;
-            line-height: 1.4;
-            color: #475569;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .top-banner h1 {
-            font-size: 14px;
-            font-weight: 700;
-            color: #0f172a;
-            line-height: 1.35;
-        }
-
-        .content-area {
-            width: 100%;
-            height: calc(100vh - 42px - 36px);
-            min-height: 520px;
-            position: relative;
-            background-color: #ffffff;
-        }
-
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-            background-color: #ffffff;
-        }
-
-        .global-footer {
-            height: 36px;
-            background-color: #0f172a;
-            color: #94a3b8;
-            border-top: 1px solid #1e293b;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            gap: 15px;
-            flex-shrink: 0;
-            width: 100%;
-            padding: 0 12px;
-        }
-
-        .global-footer a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
-
-        .global-footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* AI 客服组件（左下角） */
-        .ai-chat-widget {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            z-index: 2147483647;
-            font-family: inherit;
-        }
-
-        .ai-chat-toggle-btn {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 11px 18px;
-            background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #4f46e5 100%);
-            color: #ffffff;
-            border: none;
-            border-radius: 30px;
-            font-size: 13.5px;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
-            transition: all 0.3s ease;
-        }
-
-        .ai-chat-toggle-btn:hover {
-            transform: translateY(-2px) scale(1.03);
-        }
-
-        .ai-chat-toggle-btn * {
-            pointer-events: none;
-        }
-
-        .ai-chat-toggle-btn .pulse-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: #4ade80;
-            box-shadow: 0 0 8px #4ade80;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
-        }
-
-        .ai-chat-window {
-            position: absolute;
-            bottom: 56px;
-            left: 0;
-            width: 420px;
-            max-width: calc(100vw - 24px);
-            height: 560px;
-            max-height: calc(100vh - 110px);
-            background: #ffffff;
-            border-radius: 18px;
-            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
-            border: 1px solid rgba(226, 232, 240, 0.9);
-            display: none;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .ai-chat-window.open {
-            display: flex !important;
-        }
-
-        .ai-chat-header {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: #ffffff;
-            padding: 14px 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .ai-chat-header-info { display: flex; align-items: center; gap: 12px; }
-        .ai-avatar { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%); display: flex; align-items: center; justify-content: center; font-size: 19px; }
-        .ai-title { font-size: 14.5px; font-weight: 700; }
-        .ai-status { font-size: 11px; color: #38bdf8; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
-        .ai-status-dot { width: 6px; height: 6px; background-color: #4ade80; border-radius: 50%; }
-
-        .ai-close-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            color: #94a3b8;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-        }
-
-        .ai-chat-messages {
-            flex: 1;
-            padding: 14px;
-            overflow-y: auto;
-            background-color: #f8fafc;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .message-bubble {
-            max-width: 90%;
-            padding: 11px 14px;
-            border-radius: 14px;
-            font-size: 13px;
-            line-height: 1.5;
-            word-break: break-word;
-        }
-
-        .message-bubble.bot { align-self: flex-start; background: #ffffff; color: #1e293b; border: 1px solid #e2e8f0; border-top-left-radius: 3px; }
-        .message-bubble.user { align-self: flex-end; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; border-top-right-radius: 3px; }
-
-        .qrcode-container {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-            justify-content: flex-start;
-            flex-wrap: wrap;
-        }
-
-        .qrcode-box {
-            text-align: center;
-            background: #f1f5f9;
-            padding: 8px;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-        }
-
-        .qrcode-box img {
-            width: 84px;
-            height: 84px;
-            object-fit: contain;
-            border-radius: 4px;
-            display: block;
-        }
-
-        .qrcode-box span {
-            font-size: 11px;
-            color: #475569;
-            margin-top: 4px;
-            display: block;
-            font-weight: 600;
-        }
-
-        .quick-prompts {
-            padding: 8px 14px 10px 14px;
-            background-color: #f8fafc;
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            border-top: 1px dashed #e2e8f0;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .prompt-chip {
-            white-space: nowrap;
-            padding: 6px 12px;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 16px;
-            font-size: 12px;
-            color: #0284c7;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        .ai-chat-input-area {
-            padding: 10px 14px;
-            background: #ffffff;
-            border-top: 1px solid #e2e8f0;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .ai-chat-input {
-            flex: 1;
-            min-width: 0;
-            border: 1px solid #cbd5e1;
-            border-radius: 20px;
-            padding: 9px 14px;
-            font-size: 13px;
-            outline: none;
-        }
-
-        .ai-send-btn {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            color: #ffffff;
-            border: none;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        /* 移动端：顶部品牌+横向导航，下方号卡商城，隐藏文章轮播与二维码，保留左下角AI客服 */
-        @media (max-width: 768px) {
-            .app-container {
-                flex-direction: column;
-                width: 100%;
-                min-height: 100dvh;
-            }
-
-            .sidebar {
-                width: 100%;
-                height: auto;
-                position: static;
-                overflow: visible;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
-            }
-
-            .brand-logo-card {
-                margin: 8px 12px 6px 12px;
-                padding: 8px 12px;
-                gap: 10px;
-            }
-
-            .logo-box {
-                width: 34px;
-                height: 34px;
-            }
-
-            .brand-name {
-                font-size: 15px;
-            }
-
-            .nav-group-title,
-            .sidebar-slider-section,
-            .sidebar-footer {
-                display: none !important;
-            }
-
-            .nav-list {
-                flex-direction: row;
-                padding: 0 12px 8px 12px;
-                gap: 6px;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
-            }
-
-            .nav-list::-webkit-scrollbar {
-                display: none;
-            }
-
-            .nav-item {
-                width: auto;
-                padding: 7px 11px;
-                font-size: 12.5px;
-                white-space: nowrap;
-                gap: 6px;
-            }
-
-            .badge {
-                font-size: 10px;
-                padding: 1px 5px;
-            }
-
-            .main-wrapper {
-                height: auto;
-                min-height: auto;
-            }
-
-            .top-banner {
-                padding: 6px 12px;
-                gap: 2px;
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .top-banner h1 {
-                font-size: 13px;
-            }
-
-            .top-banner > span {
-                font-size: 11px;
-                line-height: 1.35;
-            }
-
-            .content-area {
-                height: calc(100dvh - 108px);
-                min-height: 540px;
-            }
-
-            .global-footer {
-                height: auto;
-                min-height: 36px;
-                padding: 6px 12px 62px 12px;
-                flex-wrap: wrap;
-                gap: 4px 10px;
-                font-size: 11px;
-                text-align: center;
-            }
-
-            .ai-chat-widget {
-                display: block !important;
-                bottom: calc(14px + env(safe-area-inset-bottom));
-                left: 12px;
-                right: auto;
-            }
-
-            .ai-chat-toggle-btn {
-                padding: 8px 13px;
-                font-size: 12px;
-                gap: 7px;
-            }
-
-            .ai-chat-window {
-                left: 0;
-                right: auto;
-                bottom: 44px;
-                width: calc(100vw - 24px);
-                height: 430px;
-                max-height: calc(100dvh - 120px);
-            }
-        }
-    </style>
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zv0z9lq4go");
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="keywords" content="极速流动云,SPEED FLOW CLOUD,号卡服务平台,流量卡办理,大流量卡推荐,电信联通移动广电流量卡,网上选号办卡,流量卡激活教程,订单查询">
+<meta name="description" content="极速流动云号卡服务平台，提供正规大流量卡选号办理、激活说明、首充规则、订单查询及常见问题指南。">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b2450">
+<title>极速流动云 - 号卡服务平台</title>
+<style>
+:root{--navy:#102b58;--blue:#1769e0;--cyan:#27b8d5;--ink:#17243a;--muted:#718096;--bg:#f4f7fb;--line:#e7edf5;--white:#fff;--shadow:0 12px 34px rgba(25,55,100,.08);--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}.container{width:min(1200px,calc(100% - 36px));margin:auto}
+.topline{background:#0b2042;color:#dce9ff;font-size:12px}.topline .container{height:34px;display:flex;align-items:center;justify-content:space-between;gap:12px}.topline a{color:#fff}
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.headrow{height:76px;display:flex;align-items:center;gap:28px}.brand{display:flex;align-items:center;gap:11px;min-width:220px}.logo{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:#eef4fb;display:grid;place-items:center;overflow:hidden;box-shadow:0 7px 18px #1769e033}.logo img{width:100%;height:100%;object-fit:cover}.brand strong{display:block;font-size:19px;letter-spacing:.5px;color:#122b51}.brand small{display:block;font-size:9px;letter-spacing:1.5px;color:#7d91ae;margin-top:3px}.nav{display:flex;align-items:center;gap:5px;flex:1;white-space:nowrap}.nav a{padding:11px 13px;border-radius:10px;font-size:14px;color:#4b5d77;transition:.2s}.nav a:hover,.nav a.active{background:#edf4ff;color:var(--blue);font-weight:700}.head-actions{display:flex;align-items:center;gap:10px}.search{width:190px;position:relative}.search input{width:100%;height:39px;border:1px solid var(--line);border-radius:22px;padding:0 15px 0 36px;outline:none;background:#f8fafd;font-size:13px}.search:before{content:'⌕';position:absolute;left:14px;top:5px;font-size:22px;color:#8293ab}.pillbtn{border:0;border-radius:22px;padding:11px 17px;background:var(--blue);color:white;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 15px #1769e033}.mobile-menu{display:none;border:0;background:#edf4ff;color:var(--blue);border-radius:10px;padding:9px 12px}
+.hero{padding:28px 0 18px}.hero-panel{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(112deg,#0d2854 0%,#1454a5 57%,#1a9fc2 100%);color:#fff;min-height:250px;padding:38px 44px;display:flex;align-items:center;box-shadow:0 18px 40px rgba(18,73,145,.18)}.hero-panel:before,.hero-panel:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:360px;height:360px;right:7%;top:-175px}.hero-panel:after{width:250px;height:250px;right:20%;top:100px}.hero-copy{position:relative;z-index:1;max-width:650px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #ffffff45;border-radius:30px;background:#ffffff12;font-size:12px;color:#d8efff}.hero h1{font-size:34px;line-height:1.25;margin:17px 0 10px;letter-spacing:.5px}.hero p{font-size:14px;color:#d7e8ff;line-height:1.8;margin:0;max-width:600px}.hero-acts{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}.hero-acts a{border-radius:24px;padding:11px 20px;font-size:13px;font-weight:700}.hero-primary{background:white;color:#1456a5}.hero-secondary{border:1px solid #ffffff75;color:white}.hero-mark{position:absolute;right:8%;top:50%;transform:translateY(-50%);width:190px;height:190px;border-radius:50%;background:linear-gradient(145deg,#ffffff25,#ffffff08);border:1px solid #ffffff35;display:grid;place-items:center;font-size:74px;box-shadow:inset 0 0 40px #ffffff12}.hero-mark span{filter:drop-shadow(0 8px 15px #001b4c66)}
+.trust-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.trust{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px;display:flex;align-items:center;gap:12px}.trust-icon{width:38px;height:38px;display:grid;place-items:center;background:#edf5ff;border-radius:12px;font-size:19px}.trust b{display:block;font-size:13px}.trust small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.section{padding:26px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}.section-head h2{font-size:22px;margin:0;color:#172d50}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.more{font-size:13px;color:var(--blue);font-weight:700}.category-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}.category{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px 10px;text-align:center;transition:.2s;cursor:pointer}.category:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#c8dcfb}.category .ico{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#eef6ff,#e4f8fb);display:grid;place-items:center;font-size:23px;margin:0 auto 10px}.category b{font-size:13px;display:block}.category small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:0 5px 18px rgba(25,55,100,.035);display:flex;flex-direction:column;min-height:205px;transition:.2s}.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.feature-top{display:flex;align-items:center;justify-content:space-between}.feature-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:23px;background:#edf4ff}.tag{font-size:10px;color:#1769e0;background:#edf4ff;border-radius:20px;padding:5px 9px}.feature h3{margin:16px 0 6px;font-size:17px}.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.7;flex:1}.feature-foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:13px;border-top:1px solid #f0f3f8}.feature-foot span{font-size:11px;color:#8291a6}.feature-foot button{border:0;border-radius:20px;background:#1769e0;color:white;padding:9px 15px;font-size:12px;font-weight:700;cursor:pointer}.feature:nth-child(2) .feature-icon{background:#fff2e9}.feature:nth-child(3) .feature-icon{background:#eafaf4}.feature:nth-child(4) .feature-icon{background:#f4efff}.feature:nth-child(5) .feature-icon{background:#fff6e7}.feature:nth-child(6) .feature-icon{background:#eaf8fc}.feature:nth-child(7) .feature-icon{background:#fceef2}
+.service-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:15px}.service-card{border-radius:17px;padding:21px;background:#fff;border:1px solid var(--line)}.service-card h3{margin:0 0 8px;font-size:16px}.service-card p{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 15px}.service-links{display:flex;flex-wrap:wrap;gap:8px}.service-links a{background:#f2f6fc;color:#48617f;padding:8px 11px;border-radius:8px;font-size:11px}.service-links a:hover{background:#e6f0ff;color:var(--blue)}.notice{background:linear-gradient(110deg,#fff8e9,#fff);border:1px solid #f5e8c9;border-radius:15px;padding:15px 18px;color:#7b5a21;font-size:12px;line-height:1.8;margin-top:17px}
+.footer{margin-top:25px;background:#0e2447;color:#d0dced;padding:30px 0 20px}.footer-main{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer-brand{max-width:420px}.footer-brand strong{font-size:18px;color:white}.footer-brand p{font-size:12px;line-height:1.8;color:#a9bad2}.footer-links{display:flex;gap:22px;flex-wrap:wrap}.footer-links a{font-size:12px;color:#d0dced}.copyright{border-top:1px solid #ffffff1c;margin-top:22px;padding-top:15px;text-align:center;font-size:11px;color:#8fa3bf}
+
+
+/* 号卡资讯栏 */
+.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.news-item{display:flex;align-items:flex-start;gap:11px;min-width:0;padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:13px;transition:.18s}
+.news-item:hover{border-color:#c8dcfb;box-shadow:var(--shadow);transform:translateY(-1px)}
+.news-num{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#edf5ff;color:#1769e0;font-size:11px;font-weight:800}
+.news-copy{min-width:0;flex:1}
+.news-copy strong{display:block;font-size:13px;line-height:1.55;color:#243b5b;font-weight:650}
+.news-copy small{display:block;margin-top:4px;font-size:10px;color:var(--muted)}
+.news-item:after{content:"›";color:#8aa0bd;font-size:20px;line-height:1.1;margin-left:3px}
+.news-tip{margin-top:12px;padding:10px 13px;border-radius:10px;background:#eef5ff;color:#536d8f;font-size:11px;line-height:1.7}
+@media(max-width:640px){
+ .news-grid{grid-template-columns:1fr;gap:8px}
+ .news-item{padding:11px 12px;border-radius:11px;gap:9px}
+ .news-copy strong{font-size:12px;line-height:1.5}
+ .news-num{width:26px;height:26px;flex-basis:26px}
+}
+
+/* 七站自动轮播区 */
+.site-carousel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.carousel-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.carousel-tab{min-width:0;border:1px solid var(--line);background:#f8fafd;border-radius:12px;padding:10px 6px;color:#405875;cursor:pointer;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.carousel-tab .tab-ico{font-size:21px;line-height:1.2}
+.carousel-tab.active{background:#edf5ff;border-color:#1769e0;color:#145bc0;box-shadow:0 4px 12px #1769e01a;font-weight:700}
+.carousel-tools{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.carousel-tools strong{font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.carousel-tools button{border:0;border-radius:20px;padding:8px 13px;font-size:12px;cursor:pointer}
+.carousel-pause{background:#eaf2ff;color:#145bc0}
+.carousel-open{background:#1769e0;color:#fff;text-decoration:none}
+.carousel-stage{height:min(72vh,780px);min-height:480px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;position:relative}
+.carousel-stage iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.carousel-progress{height:4px;background:#e8eef7;border-radius:9px;overflow:hidden;margin-top:10px}
+.carousel-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1769e0,#27b8d5);border-radius:9px}
+.carousel-caption{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6}
+@media(max-width:900px){.carousel-tabs{grid-template-columns:repeat(7,minmax(82px,1fr));overflow-x:auto;padding-bottom:5px;scroll-snap-type:x proximity}.carousel-tab{scroll-snap-align:start}}
+@media(max-width:640px){
+ .carousel-section{padding-top:12px}
+ .site-carousel{padding:10px;border-radius:15px}
+ .carousel-tabs{gap:6px;margin:0 -2px 10px}
+ .carousel-tab{min-width:76px;padding:9px 5px;border-radius:10px;font-size:11px}
+ .carousel-tab .tab-ico{font-size:19px}
+ .carousel-tools{gap:6px;flex-wrap:wrap}
+ .carousel-tools strong{flex-basis:100%;font-size:13px}
+ .carousel-tools button{padding:8px 11px;font-size:11px}
+ .carousel-stage{height:70dvh;min-height:420px;max-height:760px;border-radius:11px}
+ .carousel-caption{font-size:10px}
+ .hero-mark{right:3%;width:82px;height:82px;font-size:32px}
+ .hero h1{font-size:23px;max-width:82%}
+ .hero p{max-width:82%;font-size:12px}
+ .trust{min-width:0}
+ .trust b{font-size:10px}
+ .trust small{font-size:9px}
+ .category{min-width:96px}
+ .viewerbar{height:auto;min-height:54px;flex-wrap:wrap;padding:7px 9px}
+ .viewerbar strong{order:3;flex-basis:100%;font-size:12px}
+ .viewer-note{display:none}
+ .viewer iframe{height:calc(100% - 62px)}
+}
+
+/* iframe 站内浏览层 */
+.viewer{position:fixed;inset:0;z-index:1000;background:#f4f7fb;display:none;flex-direction:column}.viewer.open{display:flex}.viewerbar{height:58px;flex-shrink:0;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px}.viewerbar strong{font-size:14px;flex:1}.viewerbar button,.viewerbar a{border:0;border-radius:20px;padding:9px 14px;font-size:12px;cursor:pointer}.backbtn{background:#edf3fb;color:#284767}.openbtn{background:var(--blue);color:#fff}.viewer iframe{width:100%;height:calc(100% - 58px);border:0;background:white}.viewer-note{font-size:11px;color:#7a8799}
+/* 客服 */
+.contact-qr{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}.contact-qr a{display:flex;align-items:center;gap:8px;background:#f5f8fc;border:1px solid #e7edf5;border-radius:10px;padding:8px 10px;font-size:11px;color:#405875}.contact-qr img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:6px}.chat-launch{position:fixed;right:22px;bottom:22px;z-index:80;border:0;border-radius:28px;background:linear-gradient(135deg,#0879df,#20a9c5);color:#fff;padding:13px 18px;font-weight:700;font-size:13px;box-shadow:0 10px 25px #126bc344;cursor:pointer}.chatbox{display:none;position:fixed;right:20px;bottom:78px;width:min(350px,calc(100vw - 28px));height:420px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #17345a30;z-index:90;overflow:hidden;flex-direction:column}.chatbox.open{display:flex}.chathead{background:#123a70;color:white;padding:15px;font-weight:700;display:flex;justify-content:space-between}.chathead button{border:0;background:none;color:white;font-size:18px;cursor:pointer}.chatbody{padding:15px;overflow:auto;flex:1;font-size:13px;line-height:1.7}.bubble{background:#f0f5fb;border-radius:12px;padding:11px;margin-bottom:10px}.quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 10px}.quick button{border:1px solid #dce8f6;background:#f7faff;border-radius:18px;padding:6px 9px;font-size:11px;color:#31577e;cursor:pointer}.chatinput{display:flex;padding:10px;border-top:1px solid var(--line);gap:8px}.chatinput input{flex:1;min-width:0;border:1px solid var(--line);border-radius:20px;padding:10px 12px;outline:none}.chatinput button{border:0;background:var(--blue);color:#fff;border-radius:20px;padding:0 15px}
+@media(max-width:900px){.headrow{gap:12px}.brand{min-width:185px}.nav a{padding:10px 8px;font-size:12px}.search{display:none}.category-strip{grid-template-columns:repeat(4,1fr)}.hero-mark{right:4%;width:145px;height:145px;font-size:55px}.feature-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.container{width:calc(100% - 24px)}.topline .container{height:30px;font-size:10px}.headrow{height:auto;min-height:64px;flex-wrap:wrap;padding:9px 0;gap:8px}.brand{min-width:0;flex:1}.logo{width:39px;height:39px;flex-basis:39px}.brand strong{font-size:16px}.brand small{font-size:8px}.mobile-menu{display:block}.nav{display:none;order:3;flex-basis:100%;overflow:auto;padding:2px 0 7px}.nav.show{display:flex}.nav a{background:#f3f7fc;padding:9px 11px}.head-actions .pillbtn{padding:9px 12px;font-size:11px}.hero{padding:15px 0 8px}.hero-panel{min-height:220px;padding:25px 22px;border-radius:18px}.hero h1{font-size:25px;max-width:78%}.hero p{font-size:12px;max-width:75%}.hero-mark{width:95px;height:95px;right:5%;font-size:38px;opacity:.85}.hero-acts{margin-top:17px}.hero-acts a{padding:9px 14px;font-size:11px}.trust-row{grid-template-columns:repeat(2,1fr);gap:8px}.trust{padding:10px;gap:8px}.trust-icon{width:32px;height:32px;font-size:16px}.trust b{font-size:11px}.trust small{font-size:9px}.section{padding:19px 0}.section-head h2{font-size:19px}.category-strip{display:flex;overflow-x:auto;padding:2px 1px 8px;scroll-snap-type:x mandatory}.category{min-width:104px;padding:14px 8px;scroll-snap-align:start}.category .ico{width:42px;height:42px}.feature-grid{grid-template-columns:1fr;gap:11px}.feature{min-height:0;padding:16px}.feature h3{margin-top:11px}.service-grid{grid-template-columns:1fr;gap:10px}.service-card{padding:16px}.footer{padding:24px 0 15px}.footer-main{gap:16px}.footer-links{gap:14px}.copyright{line-height:1.7}.chat-launch{right:13px;bottom:14px;padding:11px 14px}.chatbox{right:10px;bottom:67px;height:min(420px,calc(100dvh - 90px))}.viewerbar{height:54px;padding:0 9px;gap:7px}.viewerbar button,.viewerbar a{padding:8px 10px}.viewer iframe{height:calc(100% - 54px)}}
+</style>
 </head>
 <body>
+<div class="topline"><div class="container"><span>📢 极速流动云 · 号卡办理与服务入口</span><span>客服时间：08:00 - 22:00　｜　正规渠道 · 资费以办理页面为准</span></div></div>
+<header class="header"><div class="container headrow">
+  <a class="brand" href="#home"><div class="logo"><img src="image/1793176245289.jpg" alt="极速流动云"></div><div><strong>极速流动云</strong><small>SPEED FLOW CLOUD</small></div></a>
+  <button class="mobile-menu" id="menuBtn" aria-label="展开导航">☰ 导航</button>
+  <nav class="nav" id="mainNav"><a class="active" href="#home">首页</a><a href="#platforms">号卡平台</a><a href="#services">办理服务</a><a href="#news">号卡资讯</a><a href="#help">帮助中心</a></nav>
+  <div class="head-actions"><label class="search"><input id="searchInput" type="search" placeholder="搜索平台名称"></label><button class="pillbtn" onclick="document.getElementById('platforms').scrollIntoView({behavior:'smooth'})">选择办理入口</button></div>
+</div></header>
+<main id="home">
+<section class="hero"><div class="container"><div class="hero-panel"><div class="hero-copy"><span class="eyebrow">✦ SPEED FLOW CLOUD · 号卡服务平台</span><h1>好卡优选 · 办理更简单</h1><p>整合多个号卡业务入口，快速进入选号商城、优惠专区与自助服务。套餐资费、办理条件及配送范围请以各业务平台实际展示为准。</p><div class="hero-acts"><a class="hero-primary" href="#platforms">浏览业务平台　→</a><a class="hero-secondary" href="#help">办理帮助</a></div></div><div class="hero-mark"><span>SIM</span></div></div>
+<div class="trust-row"><div class="trust"><div class="trust-icon">🧭</div><div><b>多平台入口</b><small>常用业务集中导航</small></div></div><div class="trust"><div class="trust-icon">📱</div><div><b>手机电脑适配</b><small>多终端便捷访问</small></div></div><div class="trust"><div class="trust-icon">🔎</div><div><b>快速查找</b><small>按平台名称搜索</small></div></div><div class="trust"><div class="trust-icon">💬</div><div><b>在线客服</b><small>常见问题快速咨询</small></div></div></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><div><h2>常用业务分类</h2><p>选择分类，快速定位对应业务入口</p></div></div><div class="category-strip"><a class="category" href="#platforms"><div class="ico">💎</div><b>优选号卡</b><small>精选办理入口</small></a><a class="category" href="#platforms"><div class="ico">🔥</div><b>优惠套餐</b><small>活动专区</small></a><a class="category" href="#platforms"><div class="ico">⚡</div><b>快速办理</b><small>直达业务平台</small></a><a class="category" href="#platforms"><div class="ico">👑</div><b>精品专区</b><small>特色业务入口</small></a><a class="category" href="#services"><div class="ico">📦</div><b>订单服务</b><small>查询与售后</small></a><a class="category" href="#help"><div class="ico">📚</div><b>办理指南</b><small>常见问题</small></a><a class="category" href="#help"><div class="ico">🤝</div><b>联系客服</b><small>咨询与协助</small></a></div></div></section>
+<section class="section carousel-section" id="siteCarousel">
+ <div class="container">
+  <div class="section-head">
+   <div><h2>业务平台快捷浏览</h2><p>下方窗口自动轮播，办理业务前可暂停切换</p></div>
+  </div>
+  <div class="site-carousel">
+   <div class="carousel-tabs" id="carouselTabs">
+    <button class="carousel-tab active" type="button" data-index="0"><span class="tab-ico">💎</span><span>优选号卡</span></button>
+    <button class="carousel-tab" type="button" data-index="1"><span class="tab-ico">🔥</span><span>优惠套餐</span></button>
+    <button class="carousel-tab" type="button" data-index="2"><span class="tab-ico">🛍️</span><span>优选商城</span></button>
+    <button class="carousel-tab" type="button" data-index="3"><span class="tab-ico">⚡</span><span>快速办理</span></button>
+    <button class="carousel-tab" type="button" data-index="4"><span class="tab-ico">📲</span><span>订单服务</span></button>
+    <button class="carousel-tab" type="button" data-index="5"><span class="tab-ico">🚀</span><span>业务通道</span></button>
+    <button class="carousel-tab" type="button" data-index="6"><span class="tab-ico">📡</span><span>通信服务</span></button>
+   </div>
+   <div class="carousel-tools">
+    <strong id="carouselTitle">KSJ 号卡平台</strong>
+    <button class="carousel-pause" id="carouselToggle" type="button">暂停轮播</button>
+    <button class="carousel-pause" id="carouselPrev" type="button">上一站</button>
+    <button class="carousel-pause" id="carouselNext" type="button">下一站</button>
+    <a class="carousel-open" id="carouselOpen" href="https://web.haokalingqu.com/home/c902fa27e49ded12" target="_blank" rel="noopener noreferrer">新窗口打开 ↗</a>
+   </div>
+   <div class="carousel-stage"><iframe id="carouselFrame" title="号卡业务平台轮播窗口" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+   <div class="carousel-progress"><span id="carouselProgress"></span></div>
+   <div class="carousel-caption" id="carouselStatus" aria-live="polite">正在尝试加载业务平台。若页面空白或提示拒绝嵌入，请使用“新窗口打开”。</div>
+  </div>
+ </div>
+</section>
+<section class="section" id="platforms"><div class="container"><div class="section-head"><div><h2>号卡业务平台</h2><p>以下为你提供的 7 个业务网址，点击可在本站内尝试打开</p></div><a class="more" href="#services">查看服务说明　→</a></div><div class="feature-grid" id="platformGrid">
+<article class="feature" data-search="ksj 流动云 号卡平台"><div class="feature-top"><div class="feature-icon">💎</div><span class="tag">精选入口</span></div><h3>KSJ 号卡平台</h3><p>进入号卡业务页面，查看平台提供的选号与办理服务。</p><div class="feature-foot"><span>业务平台 · 01</span><button onclick="openPlatform(0)">进入平台 →</button></div></article>
+<article class="feature" data-search="hk 特惠 套餐"><div class="feature-top"><div class="feature-icon">🔥</div><span class="tag">优惠专区</span></div><h3>HK 特惠套餐</h3><p>打开对应业务入口，具体套餐与活动信息以页面为准。</p><div class="feature-foot"><span>业务平台 · 02</span><button onclick="openPlatform(1)">进入平台 →</button></div></article>
+<article class="feature" data-search="lxhk 优选 商城"><div class="feature-top"><div class="feature-icon">🛍️</div><span class="tag">商城入口</span></div><h3>LXHK 优选商城</h3><p>进入商城页面浏览可办理业务及相关说明。</p><div class="feature-foot"><span>业务平台 · 03</span><button onclick="openPlatform(2)">进入平台 →</button></div></article>
+<article class="feature" data-search="gchk 快速 办理"><div class="feature-top"><div class="feature-icon">⚡</div><span class="tag">快速办理</span></div><h3>GCHK 办理通道</h3><p>快速打开对应 H5 业务页面，办理规则以平台展示为准。</p><div class="feature-foot"><span>业务平台 · 04</span><button onclick="openPlatform(3)">进入平台 →</button></div></article>
+<article class="feature" data-search="kdd 号卡 服务"><div class="feature-top"><div class="feature-icon">📲</div><span class="tag">业务直达</span></div><h3>KDD 号卡服务</h3><p>进入号卡服务页面，查看当前开放的业务功能。</p><div class="feature-foot"><span>业务平台 · 05</span><button onclick="openPlatform(4)">进入平台 →</button></div></article>
+<article class="feature" data-search="jhtx 号卡 通道"><div class="feature-top"><div class="feature-icon">🚀</div><span class="tag">快捷入口</span></div><h3>JHTX 业务通道</h3><p>打开对应服务页面，具体可用功能以目标网站为准。</p><div class="feature-foot"><span>业务平台 · 06</span><button onclick="openPlatform(5)">进入平台 →</button></div></article>
+<article class="feature" data-search="10010hk 联通 入口"><div class="feature-top"><div class="feature-icon">📡</div><span class="tag">通信服务</span></div><h3>10010HK 服务入口</h3><p>进入通信业务页面，查看网站提供的服务与办理指引。</p><div class="feature-foot"><span>业务平台 · 07</span><button onclick="openPlatform(6)">进入平台 →</button></div></article>
+</div><div class="notice">温馨提示：各业务平台为外部网站，套餐资费、年龄要求、配送地区、合约期限及首充规则以对应平台和运营商实际公示为准。请认真阅读办理须知，并通过正规渠道提交真实资料。</div></div></section>
+<section class="section" id="services"><div class="container"><div class="section-head"><div><h2>办理与服务</h2><p>常用服务入口与办理前提示</p></div></div><div class="service-grid"><div class="service-card"><h3>📋 办理前请留意</h3><p>办理前请确认套餐资费、优惠期限、合约要求、年龄限制及可配送地区；涉及实名登记时，请按运营商要求填写本人真实资料。</p><div class="service-links"><a href="#platforms">选择业务平台</a><a href="#help">查看常见问题</a></div></div><div class="service-card"><h3>📦 订单与物流</h3><p>订单状态、审核进度、物流信息及激活要求，请以提交订单的平台或运营商通知为准。</p><div class="service-links"><a href="#platforms">进入订单相关平台</a><a href="#help">咨询客服</a></div></div><div class="service-card"><h3>💬 客服支持</h3><p>如需人工协助，可先使用在线客服，或通过以下二维码联系人工客服。客服时间：08:00-22:00。</p><div class="service-links"><a href="javascript:void(0)" onclick="toggleChat()">打开在线客服</a><a href="Articles/faq.html">常见问题</a></div><div class="contact-qr"><a href="image/wechat.png" target="_blank" rel="noopener"><img src="image/wechat.png" alt="微信客服二维码"><span>微信客服</span></a><a href="image/qq.jpg" target="_blank" rel="noopener"><img src="image/qq.jpg" alt="QQ客服二维码"><span>QQ客服</span></a></div></div></div></div></section>
+<section class="section" id="news"><div class="container"><div class="section-head"><div><h2>号卡资讯</h2><p>选号办理、套餐规则、实名激活与用卡知识</p></div><a class="more" href="seo%20articles/haoka-001.html">阅读资讯 →</a></div><div class="news-grid"><a class="news-item" href="seo%20articles/haoka-001.html"><span class="news-num">01</span><span class="news-copy"><strong>大流量卡办理避坑指南：通用流量与定向流量到底怎么区分</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-002.html"><span class="news-num">02</span><span class="news-copy"><strong>长期低月租流量卡怎么选：看懂优惠期、续约规则与原价恢复</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-003.html"><span class="news-num">03</span><span class="news-copy"><strong>学生党大流量卡选购攻略：宿舍没Wi-Fi或校园网不稳定怎么配卡</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-004.html"><span class="news-num">04</span><span class="news-copy"><strong>外卖骑手与网约车司机流量卡怎么选：导航、接单与通话需求兼顾</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-005.html"><span class="news-num">05</span><span class="news-copy"><strong>双卡双待省钱方案：主卡保号 + 大流量副卡怎么搭配更划算</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-006.html"><span class="news-num">06</span><span class="news-copy"><strong>号卡上门激活与实名认证全流程：收到快递后该注意什么</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-007.html"><span class="news-num">07</span><span class="news-copy"><strong>合约期与违约金怎么看：办理大流量卡前先弄清销户规则</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-008.html"><span class="news-num">08</span><span class="news-copy"><strong>异地销户与携号转网注意事项：换号前必须提前处理的事项</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-009.html"><span class="news-num">09</span><span class="news-copy"><strong>直播剪辑与远程办公用卡指南：上行速率、热点分享与流量稳定性</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-010.html"><span class="news-num">10</span><span class="news-copy"><strong>线上办流量卡防骗清单：识别虚标流量、物联卡与非正规渠道</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-011.html"><span class="news-num">11</span><span class="news-copy"><strong>流量卡归属地怎么选：归属地对网速、漫游与售后有什么实际影响</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-012.html"><span class="news-num">12</span><span class="news-copy"><strong>流量卡达量限速与断网机制详解：刷视频卡顿往往是触发了哪条规则</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-013.html"><span class="news-num">13</span><span class="news-copy"><strong>首充返费与话费赠金避坑：分月返还、秒到账与违约条款怎么看</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-014.html"><span class="news-num">14</span><span class="news-copy"><strong>一张身份证能办几张电话卡：实名上限、销户释放与副卡占额说明</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-015.html"><span class="news-num">15</span><span class="news-copy"><strong>出差与自驾游用卡指南：高速服务区、景区与跨省信号怎么选</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-016.html"><span class="news-num">16</span><span class="news-copy"><strong>租房党省钱上网方案：大流量卡 + 随身Wi-Fi 还是办宽带更划算</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-017.html"><span class="news-num">17</span><span class="news-copy"><strong>号卡快递拒收与未激活会怎样：订单取消、征信与再次申领提醒</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-018.html"><span class="news-num">18</span><span class="news-copy"><strong>父母长辈用卡怎么选：防骚扰、少套路与低月租保号优先原则</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-019.html"><span class="news-num">19</span><span class="news-copy"><strong>副卡与亲情号规则科普：共享流量池、主卡责任与办理门槛</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-020.html"><span class="news-num">20</span><span class="news-copy"><strong>办卡后必做的 5 项检查：查套餐、测网速、核首充与防扣费</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-021.html"><span class="news-num">21</span><span class="news-copy"><strong>5G黄金速率与优享速率区别：大流量卡网速标称怎么看才不踩坑</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-022.html"><span class="news-num">22</span><span class="news-copy"><strong>流量卡怎么查询结转规则：月底用不完的通用流量会清零吗</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-023.html"><span class="news-num">23</span><span class="news-copy"><strong>手机热点共享流量注意事项：给电脑和平板开热点为什么掉量特别快</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-024.html"><span class="news-num">24</span><span class="news-copy"><strong>大流量卡首月按天折算怎么算：为什么刚激活几天就被扣了月租</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-025.html"><span class="news-num">25</span><span class="news-copy"><strong>老用户降档保号实操思路：保留原号码的同时把每月话费降下来</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-026.html"><span class="news-num">26</span><span class="news-copy"><strong>大流量卡支持哪些设备使用：手机、平板、随身设备与路由器兼容性</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-027.html"><span class="news-num">27</span><span class="news-copy"><strong>号卡实名二次认证怎么回事：触发原因、解除流程与防断网提醒</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-028.html"><span class="news-num">28</span><span class="news-copy"><strong>校园卡与互联网大流量卡怎么选：入学季与毕业后长期使用对比</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-029.html"><span class="news-num">29</span><span class="news-copy"><strong>大流量卡办理年龄限制说明：未成年、大学生与高龄用户如何合规申领</strong><small>号卡知识 · 办理指南</small></span></a><a class="news-item" href="seo%20articles/haoka-030.html"><span class="news-num">30</span><span class="news-copy"><strong>大流量卡选购全流程总结：从估算用量到激活对账的 4 步避坑法</strong><small>号卡知识 · 办理指南</small></span></a></div><div class="news-tip">温馨提示：资讯内容仅作办理知识参考，具体套餐资费、优惠期限、办理条件及业务规则，请以运营商和对应业务平台最新公示为准。</div></div></section>
+<section class="section" id="help"><div class="container"><div class="section-head"><div><h2>帮助中心</h2><p>办理常见问题参考</p></div></div><div class="service-grid"><div class="service-card"><h3>⏱️ 办卡需要多久？</h3><p>审核及配送时间由具体运营商和业务平台决定，请以订单页面或短信通知为准。</p><div class="service-links"><a href="Articles/guide.html">查看办理指南 →</a></div></div><div class="service-card"><h3>🚚 发什么快递？</h3><p>配送方式及运费规则以办理页面展示为准，提交订单前请核对配送范围。</p><div class="service-links"><a href="Articles/delivery.html">查看配送说明 →</a></div></div><div class="service-card"><h3>⚡ 如何激活号卡？</h3><p>请按照随卡说明、运营商短信或官方指引完成实名核验与激活。</p><div class="service-links"><a href="Articles/activate.html">查看激活教程 →</a></div></div></div></div></section>
+</main>
+<footer class="footer"><div class="container"><div class="footer-main"><div class="footer-brand"><strong>极速流动云</strong><p>SPEED FLOW CLOUD<br>号卡服务入口与办理指南。本站提供业务导航，具体产品及服务由对应业务平台提供。</p></div><div class="footer-links"><a href="#home">返回首页</a><a href="#platforms">业务平台</a><a href="#services">办理服务</a><a href="#news">号卡资讯</a><a href="#help">帮助中心</a><a href="Articles/recharge.html">首充说明</a><a href="Articles/faq.html">常见问题</a></div></div><div class="copyright">Copyright © 2026 极速流动云 版权所有　｜　备案/许可证编号：蜀ICP备2026063581号</div></div></footer>
 
-    <div class="app-container">
-        <!-- 左侧侧边栏 -->
-        <aside class="sidebar">
-            <div class="brand-logo-card">
-                <div class="logo-box">
-                    <img src="image/1793176245289.jpg" alt="极速流动云 Logo" 
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <div style="display:none; width:100%; height:100%; background:linear-gradient(135deg, #2563eb, #4f46e5); color:#fff; align-items:center; justify-content:center; font-weight:bold; font-size:18px;">极</div>
-                </div>
-                <div class="brand-text-box">
-                    <span class="brand-name">极速流动云</span>
-                    <span class="brand-sub">SPEED FLOW CLOUD</span>
-                </div>
-            </div>
+<div class="viewer" id="viewer" aria-hidden="true"><div class="viewerbar"><button class="backbtn" onclick="closeViewer()">← 返回首页</button><strong id="viewerTitle">业务平台</strong><span class="viewer-note" id="viewerStatus">正在加载</span><a class="openbtn" id="openOriginal" href="#" target="_blank" rel="noopener">新窗口打开 ↗</a></div><iframe id="siteFrame" title="外部业务平台" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<button class="chat-launch" onclick="toggleChat()">🤖 在线客服</button><div class="chatbox" id="chatbox"><div class="chathead"><span>极速流动云客服助手</span><button onclick="toggleChat()">×</button></div><div class="chatbody" id="chatbody"><div class="bubble">您好！欢迎咨询极速流动云。关于套餐、办理进度、快递配送或激活问题，可以先查看下方常见问题。具体业务请以对应平台及运营商规则为准。</div></div><div class="quick"><button onclick="quickAsk('办卡需要多久？')">办卡要多久</button><button onclick="quickAsk('发什么快递？')">发什么快递</button><button onclick="quickAsk('如何激活？')">如何激活</button><button onclick="quickAsk('订单怎么查询？')">订单查询</button></div><div class="chatinput"><input id="chatInput" placeholder="输入问题..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">发送</button></div></div>
+<script>
+const platforms=[
+ {name:'KSJ 号卡平台',url:'https://web.haokalingqu.com/home/c902fa27e49ded12'},
+ {name:'HK 特惠套餐',url:'https://ym3.ksjhaoka.com/?s=fphsL5K6411798'},
+ {name:'LXHK 优选商城',url:'https://www.haokaxinyao.com/#/pages/sales_index/my_store?mall_id=VO61XQyp%2FUao%2FQPEWWaQ3A%3D%3D'},
+ {name:'GCHK 办理通道',url:'https://h5.vip-mi.cn/index?k=elIwcVpVNnlkRkU9'},
+ {name:'KDD 号卡服务',url:'https://haoka.kakatx.com/web/#/pages/index/index?token=MjE1MzAzfDE3OTgwMTY4MTk3NjVoYW9rYTY2Ng&viewRole=user'},
+ {name:'JHTX 业务通道',url:'https://ka.dandanhou.net/index?k=MExDNGVVRVpKeXM9'},
+ {name:'10010HK 服务入口',url:'https://10010hk.cn/s/bWp238Tv'}
+];
 
-            <div class="nav-group-title">号卡办理中心</div>
-            <ul class="nav-list">
-                <li>
-                    <button class="nav-item active" onclick="switchTab(0)">
-                        <span>💎 优选号卡商城</span>
-                        <span class="badge">主推</span>
-                    </button>
-                </li>
-                <li>
-                    <button class="nav-item" onclick="switchTab(1)">
-                        <span>🔥 爆款特惠套餐 ↗</span>
-                        <span class="badge">推荐</span>
-                    </button>
-                </li>
-                <li>
-                    <button class="nav-item" onclick="switchTab(2)">
-                        <span>⚡ 快速办理通道 ↗</span>
-                        <span class="badge">直连</span>
-                    </button>
-                </li>
-                <li>
-                    <button class="nav-item" onclick="switchTab(3)">
-                        <span>👑 休闲优惠专区 ↗</span>
-                        <span class="badge">精品</span>
-                    </button>
-                </li>
-            </ul>
+// 七站轮播：每站停留 10 秒；手动选择、暂停按钮和窗口交互均会暂停自动切换。
+const carouselState={index:0,paused:false,timer:null};
+const carouselDelay=10000;
+const carouselFrame=document.getElementById('carouselFrame');
+const carouselTabs=[...document.querySelectorAll('.carousel-tab')];
+const carouselNames=platforms.map(p=>p.name);
+function resetCarouselProgress(){
+ const bar=document.getElementById('carouselProgress');
+ bar.style.transition='none';bar.style.width='0%';
+ requestAnimationFrame(()=>{requestAnimationFrame(()=>{
+  if(!carouselState.paused){bar.style.transition='width 10s linear';bar.style.width='100%';}
+ });});
+}
+function showCarousel(index,manual=false){
+ carouselState.index=(index+platforms.length)%platforms.length;
+ const p=platforms[carouselState.index];
+ carouselFrame.src=p.url;
+ document.getElementById('carouselTitle').textContent=p.name;
+ document.getElementById('carouselOpen').href=p.url;
+ document.getElementById('carouselStatus').textContent='正在尝试加载：'+p.name+'。若页面空白或拒绝嵌入，请新窗口打开。';
+ carouselTabs.forEach((tab,i)=>{tab.classList.toggle('active',i===carouselState.index);tab.setAttribute('aria-pressed',i===carouselState.index?'true':'false');});
+ if(manual)pauseCarousel();
+ else resetCarouselProgress();
+}
+function pauseCarousel(){
+ carouselState.paused=true;
+ clearInterval(carouselState.timer);carouselState.timer=null;
+ document.getElementById('carouselToggle').textContent='继续轮播';
+ const bar=document.getElementById('carouselProgress');
+ bar.style.transition='none';bar.style.width='0%';
+}
+function startCarousel(){
+ carouselState.paused=false;
+ clearInterval(carouselState.timer);
+ document.getElementById('carouselToggle').textContent='暂停轮播';
+ resetCarouselProgress();
+ carouselState.timer=setInterval(()=>showCarousel(carouselState.index+1,false),carouselDelay);
+}
+document.getElementById('carouselToggle').addEventListener('click',()=>carouselState.paused?startCarousel():pauseCarousel());
+document.getElementById('carouselPrev').addEventListener('click',()=>showCarousel(carouselState.index-1,true));
+document.getElementById('carouselNext').addEventListener('click',()=>showCarousel(carouselState.index+1,true));
+carouselTabs.forEach(tab=>tab.addEventListener('click',()=>showCarousel(Number(tab.dataset.index),true)));
+carouselFrame.addEventListener('focus',pauseCarousel);
+carouselFrame.addEventListener('load',()=>{document.getElementById('carouselStatus').textContent='已触发加载事件；请确认网页内容正常显示，跨域限制可能导致无法嵌入。';});
+showCarousel(0,false);startCarousel();
 
-            <!-- 读取 Articles/ 文章标题并自动幻灯片轮播 -->
-            <div class="sidebar-slider-section" id="articleSliderSection">
-                <div class="nav-group-title" style="padding: 0 0 6px 0;">
-                    <span>📑 问题帮助中心</span>
-                    <span class="slider-counter" id="slideCounter">1 / 1</span>
-                </div>
-
-                <div id="slideCardsContainer"></div>
-
-                <div class="slider-controls">
-                    <button type="button" class="slide-btn" onclick="prevSlide()">‹ 上一条</button>
-                    <div class="slide-dots" id="slideDots"></div>
-                    <button type="button" class="slide-btn" onclick="nextSlide()">下一条 ›</button>
-                </div>
-            </div>
-
-            <div class="sidebar-footer">
-                <div class="sidebar-time-tips">
-                    ⏰ 客服时间: 08:00 - 22:00
-                </div>
-                <div class="sidebar-qrcode-container">
-                    <div class="sidebar-qrcode-box">
-                        <img src="image/wechat.png" alt="微信客服二维码" onerror="this.src='https://via.placeholder.com/85?text=WeChat'">
-                        <span>微信客服</span>
-                    </div>
-                    <div class="sidebar-qrcode-box">
-                        <img src="image/qq.jpg" alt="QQ客服二维码" onerror="this.src='https://via.placeholder.com/85?text=QQ'">
-                        <span>QQ客服</span>
-                    </div>
-                </div>
-            </div>
-        </aside>
-
-        <!-- 右侧主要区域 -->
-        <main class="main-wrapper">
-            <div class="top-banner">
-                <h1>极速流动云 - 正规大流量卡选号与激活指南</h1>
-                <span>📢 请填写本人真实姓名及身份证选号办理，京东/顺丰等快递包邮！</span>
-            </div>
-
-            <div class="content-area">
-                <iframe id="iframe1" class="active" src="https://www.haokaxinyao.com/#/pages/sales_index/my_store?mall_id=VO61XQyp%2FUao%2FQPEWWaQ3A%3D%3D"></iframe>
-            </div>
-
-            <footer class="global-footer">
-                <span>Copyright © 2026 极速流动云 版权所有</span>
-                <span>|</span>
-                <a href="https://beian.miit.gov.cn/" target="_blank">备案/许可证编号为：蜀ICP备2026063581号</a>
-            </footer>
-        </main>
-    </div>
-
-    <!-- 左下角 AI 客服组件 -->
-    <div class="ai-chat-widget">
-        <button class="ai-chat-toggle-btn" type="button" onclick="toggleChatWindow(event)">
-            <span class="pulse-dot"></span>
-            <span id="toggleBtnText">🤖 AI 智能客服</span>
-        </button>
-
-        <div class="ai-chat-window" id="aiChatWindow">
-            <div class="ai-chat-header">
-                <div class="ai-chat-header-info">
-                    <div class="ai-avatar">🤖</div>
-                    <div>
-                        <div class="ai-title">极速流动云 AI 助手</div>
-                        <div class="ai-status">
-                            <span class="ai-status-dot"></span>
-                            <span>全天候在线为您解答</span>
-                        </div>
-                    </div>
-                </div>
-                <button class="ai-close-btn" type="button" onclick="toggleChatWindow(event)">✕</button>
-            </div>
-
-            <div class="ai-chat-messages" id="chatMessages">
-                <div class="message-bubble bot">
-                    您好！我是极速流动云 AI 智能客服 👋<br>
-                    请问关于号卡套餐、办理进度、发货快递、首充激活或注销变更，有什么可以帮您的？（热门套餐不定时上架或下架，如有需求，请添加客服微信或QQ）
-                    
-                    <div class="qrcode-container">
-                        <div class="qrcode-box">
-                            <img src="image/wechat.png" alt="微信客服二维码" onerror="this.src='https://via.placeholder.com/90?text=WeChat'">
-                            <span>微信客服</span>
-                        </div>
-                        <div class="qrcode-box">
-                            <img src="image/qq.jpg" alt="QQ客服二维码" onerror="this.src='https://via.placeholder.com/90?text=QQ'">
-                            <span>QQ客服</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="quick-prompts">
-                <div class="prompt-chip" onclick="sendQuickPrompt('📢 办卡需要多长时间？')">📢 办卡要多久</div>
-                <div class="prompt-chip" onclick="sendQuickPrompt('🚚 发什么快递？')">🚚 发什么快递</div>
-                <div class="prompt-chip" onclick="sendQuickPrompt('⚡ 如何激活号卡？')">⚡ 如何激活</div>
-                <div class="prompt-chip" onclick="sendQuickPrompt('🔍 怎么查询订单？')">🔍 订单查询</div>
-            </div>
-
-            <div class="ai-chat-input-area">
-                <input type="text" id="chatInput" class="ai-chat-input" placeholder="请输入您想咨询的问题..." onkeydown="if(event.key==='Enter') sendMessage()">
-                <button class="ai-send-btn" onclick="sendMessage()" type="button">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const externalUrls = [
-            "https://www.haokaxinyao.com/#/pages/sales_index/my_store?mall_id=VO61XQyp%2FUao%2FQPEWWaQ3A%3D%3D",
-            "https://mlhaok.xruiz172.cn/home/c902fa27e49ded12",
-            "https://ym3.ksjhaoka.com/?s=fphsL5K6411798",
-            "https://vip.ksjhaoka.com/?s=fphsL5K6411798"
-        ];
-
-        const articleFiles = [
-            { path: "Articles/guide.html", tag: "新手必读" },
-            { path: "Articles/activate.html", tag: "激活说明" },
-            { path: "Articles/recharge.html", tag: "优惠规则" },
-            { path: "Articles/delivery.html", tag: "物流查询" },
-            { path: "Articles/faq.html", tag: "常见问题" }
-        ];
-
-        function switchTab(index) {
-            if (index === 0) {
-                document.querySelectorAll('.nav-item').forEach((btn, i) => btn.classList.toggle('active', i === 0));
-                const iframe = document.getElementById('iframe1');
-                iframe.src = externalUrls[0];
-                iframe.classList.add('active');
-            } else {
-                window.open(externalUrls[index], '_blank');
-            }
-        }
-
-        async function fetchArticleMeta(item) {
-            const fallbackName = item.path.split("/").pop().replace(/\.html$/i, "");
-            try {
-                const res = await fetch(item.path);
-                if (!res.ok) throw new Error("HTTP " + res.status);
-                const htmlText = await res.text();
-                const doc = new DOMParser().parseFromString(htmlText, "text/html");
-                const title =
-                    doc.querySelector("h1")?.innerText.trim() ||
-                    doc.querySelector("title")?.innerText.trim() ||
-                    fallbackName;
-                const desc =
-                    doc.querySelector("meta[name='description']")?.getAttribute("content")?.trim() ||
-                    doc.querySelector("p")?.innerText.trim() ||
-                    "点击查看该文章详细内容";
-                return { path: item.path, tag: item.tag, title, desc };
-            } catch (e) {
-                return {
-                    path: item.path,
-                    tag: item.tag,
-                    title: fallbackName,
-                    desc: "点击打开查看文章（若本地直接打开请通过服务器访问以读取文章标题）"
-                };
-            }
-        }
-
-        let currentSlide = 0;
-        let slideTimer = null;
-        const slideIntervalMs = 3500;
-
-        async function initArticleSlider() {
-            const container = document.getElementById("slideCardsContainer");
-            const dotsContainer = document.getElementById("slideDots");
-            const sliderSection = document.getElementById("articleSliderSection");
-            if (!container || !dotsContainer || !articleFiles.length) return;
-
-            const articles = await Promise.all(articleFiles.map(fetchArticleMeta));
-
-            container.innerHTML = "";
-            dotsContainer.innerHTML = "";
-
-            articles.forEach((art, idx) => {
-                const card = document.createElement("div");
-                card.className = "article-slide-card" + (idx === 0 ? " active" : "");
-                card.setAttribute("data-url", art.path);
-                card.onclick = () => openSlideArticle(card);
-
-                const tagEl = document.createElement("span");
-                tagEl.className = "slide-tag";
-                tagEl.innerText = art.tag;
-
-                const titleEl = document.createElement("div");
-                titleEl.className = "slide-title";
-                titleEl.innerText = art.title;
-
-                const descEl = document.createElement("div");
-                descEl.className = "slide-desc";
-                descEl.innerText = art.desc;
-
-                const actionEl = document.createElement("span");
-                actionEl.className = "slide-action";
-                actionEl.innerText = "点击阅读全文 →";
-
-                card.appendChild(tagEl);
-                card.appendChild(titleEl);
-                card.appendChild(descEl);
-                card.appendChild(actionEl);
-                container.appendChild(card);
-
-                const dot = document.createElement("button");
-                dot.type = "button";
-                dot.className = "slide-dot" + (idx === 0 ? " active" : "");
-                dot.setAttribute("aria-label", `第 ${idx + 1} 篇`);
-                dot.onclick = () => goToSlide(idx);
-                dotsContainer.appendChild(dot);
-            });
-
-            if (sliderSection) {
-                sliderSection.addEventListener("mouseenter", stopSlideAutoPlay);
-                sliderSection.addEventListener("mouseleave", startSlideAutoPlay);
-            }
-
-            updateSlideUI(0);
-            startSlideAutoPlay();
-        }
-
-        function updateSlideUI(index) {
-            const cards = document.querySelectorAll(".article-slide-card");
-            const dots = document.querySelectorAll(".slide-dot");
-            const counter = document.getElementById("slideCounter");
-            if (!cards.length) return;
-
-            currentSlide = (index + cards.length) % cards.length;
-            cards.forEach((card, i) => card.classList.toggle("active", i === currentSlide));
-            dots.forEach((dot, i) => dot.classList.toggle("active", i === currentSlide));
-            if (counter) {
-                counter.innerText = `${currentSlide + 1} / ${cards.length}`;
-            }
-        }
-
-        function goToSlide(index) {
-            updateSlideUI(index);
-            restartSlideAutoPlay();
-        }
-
-        function nextSlide() {
-            updateSlideUI(currentSlide + 1);
-            restartSlideAutoPlay();
-        }
-
-        function prevSlide() {
-            updateSlideUI(currentSlide - 1);
-            restartSlideAutoPlay();
-        }
-
-        function startSlideAutoPlay() {
-            stopSlideAutoPlay();
-            slideTimer = setInterval(() => {
-                updateSlideUI(currentSlide + 1);
-            }, slideIntervalMs);
-        }
-
-        function stopSlideAutoPlay() {
-            if (slideTimer) {
-                clearInterval(slideTimer);
-                slideTimer = null;
-            }
-        }
-
-        function restartSlideAutoPlay() {
-            startSlideAutoPlay();
-        }
-
-        function openSlideArticle(cardEl) {
-            const url = cardEl.getAttribute("data-url");
-            if (!url) return;
-            document.querySelectorAll(".nav-item").forEach(btn => btn.classList.remove("active"));
-            const iframe = document.getElementById("iframe1");
-            iframe.src = url;
-        }
-
-        document.addEventListener("DOMContentLoaded", initArticleSlider);
-
-        function toggleChatWindow(e) {
-            if (e) {
-                e.preventDefault();
-                e.stopPropagation();
-            }
-            const win = document.getElementById('aiChatWindow');
-            const btnText = document.getElementById('toggleBtnText');
-            if (!win) return;
-            
-            const isOpen = win.classList.contains('open');
-            if (isOpen) {
-                win.classList.remove('open');
-                win.style.display = 'none';
-                if (btnText) btnText.innerText = '🤖 AI 智能客服';
-            } else {
-                win.classList.add('open');
-                win.style.display = 'flex';
-                if (btnText) btnText.innerText = '✕ 关闭客服';
-            }
-        }
-
-        function sendQuickPrompt(text) {
-            const input = document.getElementById('chatInput');
-            if (input) {
-                input.value = text;
-                sendMessage();
-            }
-        }
-
-        function sendMessage() {
-            const input = document.getElementById('chatInput');
-            const messagesContainer = document.getElementById('chatMessages');
-            if (!input || !messagesContainer) return;
-            
-            const text = input.value.trim();
-            if (!text) return;
-
-            const userBubble = document.createElement('div');
-            userBubble.className = 'message-bubble user';
-            userBubble.innerText = text;
-            messagesContainer.appendChild(userBubble);
-
-            input.value = '';
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
-
-            setTimeout(() => {
-                const botBubble = document.createElement('div');
-                botBubble.className = 'message-bubble bot';
-                
-                let reply = '感谢您的咨询！极速流动云所有的号卡均为运营商直发正规卡。若有订单查询需求，可在选号办理页面点击“订单查询”查看详情。';
-                
-                if (text.includes('多久') || text.includes('时间') || text.includes('发货')) {
-                    reply = '⏱️ 下单后运营商会在 24 小时内完成审核并发货，一般 2-3 天即可送达您的家中。';
-                } else if (text.includes('快递')) {
-                    reply = '🚚 系统会根据您的配送地址，随机安排京东快递或顺丰速运免费包邮送到家。';
-                } else if (text.includes('激活')) {
-                    reply = '⚡ 绝大多数号卡随卡附带激活说明书，支持微信扫码或在线自主激活，也有部分由快递员现场协助面对面激活。';
-                } else if (text.includes('查询') || text.includes('订单')) {
-                    reply = '🔍 请在号卡中心页面顶部或菜单中点击“订单查询”，输入下单时填写的手机号与身份证后四位即可实时查询物流状态。';
-                }
-
-                botBubble.innerHTML = reply;
-                messagesContainer.appendChild(botBubble);
-                messagesContainer.scrollTop = messagesContainer.scrollHeight;
-            }, 600);
-        }
-    </script>
+function openPlatform(i){const p=platforms[i];if(!p)return;const v=document.getElementById('viewer'),f=document.getElementById('siteFrame');document.getElementById('viewerTitle').textContent=p.name;document.getElementById('viewerStatus').textContent='正在尝试加载…';document.getElementById('openOriginal').href=p.url;v.classList.add('open');v.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';f.onload=()=>document.getElementById('viewerStatus').textContent='加载事件已触发；如空白或拒绝显示，请新窗口打开';f.onerror=()=>document.getElementById('viewerStatus').textContent='加载失败，请新窗口打开';f.src=p.url;}
+function closeViewer(){const v=document.getElementById('viewer');v.classList.remove('open');v.setAttribute('aria-hidden','true');document.body.style.overflow='';document.getElementById('siteFrame').src='about:blank';}
+document.getElementById('searchInput').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#platformGrid .feature').forEach(card=>{card.style.display=(!q||card.dataset.search.toLowerCase().includes(q)||card.innerText.toLowerCase().includes(q))?'flex':'none';});});
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('mainNav').classList.toggle('show'));
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');document.getElementById('mainNav').classList.remove('show');}));
+function toggleChat(){document.getElementById('chatbox').classList.toggle('open');}
+function quickAsk(t){document.getElementById('chatInput').value=t;sendChat();}
+function sendChat(){const input=document.getElementById('chatInput'),body=document.getElementById('chatbody'),t=input.value.trim();if(!t)return;const user=document.createElement('div');user.className='bubble';user.style.cssText='background:#e7f2ff;margin-left:28px';user.textContent=t;body.appendChild(user);input.value='';let answer='感谢咨询。请进入对应业务平台查看最新办理规则，或联系该平台客服获取准确答复。';if(/多久|时间/.test(t))answer='审核与配送时间取决于具体运营商和订单情况，请以订单页面、短信通知或运营商客服答复为准。';else if(/快递|物流|发货/.test(t))answer='快递公司、配送范围及物流进度请以订单详情和物流通知为准。';else if(/激活/.test(t))answer='请按随卡说明书、运营商短信或官方渠道指引完成实名核验和激活。';else if(/订单|查询/.test(t))answer='请在提交订单的平台查找订单查询入口，按页面提示验证下单信息。';const bot=document.createElement('div');bot.className='bubble';bot.textContent=answer;body.appendChild(bot);body.scrollTop=body.scrollHeight;}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer();});
+</script>
 </body>
 </html>
