@@ -106,7 +106,7 @@
 <section class="section carousel-section" id="siteCarousel">
  <div class="container">
   <div class="section-head">
-   <div><h2>业务平台快捷浏览</h2><p>下方窗口自动轮播，点击或操作后自动切换会暂停</p></div>
+   <div><h2>业务平台快捷浏览</h2><p>更多内容请浏览下方</p></div>
   </div>
   <div class="site-carousel">
    <div class="carousel-tabs" id="carouselTabs">
@@ -120,10 +120,10 @@
    </div>
    <div class="carousel-tools">
     <strong id="carouselTitle">优选号卡入口</strong>
-    <button class="carousel-pause" id="carouselToggle" type="button">暂停轮播</button>
+    <button class="carousel-pause" id="carouselToggle" type="button"></button>
     <button class="carousel-pause" id="carouselPrev" type="button">上一站</button>
     <button class="carousel-pause" id="carouselNext" type="button">下一站</button>
-    <button class="carousel-pause" id="carouselExpand" type="button">加长显示</button>
+    <button class="carousel-pause" id="carouselExpand" type="button">全屏显示</button>
     <a class="carousel-open" id="carouselOpen" href="https://web.haokalingqu.com/home/c902fa27e49ded12" target="_blank" rel="noopener noreferrer">打开 ↗</a>
    </div>
    <div class="carousel-stage" id="carouselStage"><iframe id="carouselFrame" title="号卡业务平台轮播窗口" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
@@ -235,7 +235,7 @@ window.addEventListener('blur',()=>{
  if(document.activeElement===carouselFrame)pauseCarousel(true);
 });
 carouselFrame.addEventListener('load',()=>{
- document.getElementById('carouselStatus').textContent='已触发加载事件';
+ document.getElementById('carouselStatus').textContent='';
 });
 
 showCarousel(0,false);
